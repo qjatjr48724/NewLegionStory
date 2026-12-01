@@ -2,7 +2,7 @@
 
 > 🔖 Cross-milestone direction: vision · release criteria · one slot per milestone · things for later.
 > This is NOT a GDD — the active milestone's contract is its `-M<n>-GDD.md`. Updated only at controlled moments (see guide).
-> Last updated: 2026-12-01
+> Last updated: 2026-12-02
 
 ## Vision & release criteria
 
@@ -13,7 +13,7 @@
 
 | M | Theme (one line) | Status |
 |---|---|---|
-| M1 | 뉴리젼 아일랜드. 로그인 뒤 캐릭터 생성, 직업 선택, 조작 튜토리얼, 네 갈래 길, 마을행 출구 → `NewLegionStory-M1-GDD.md` | 🔨 active |
+| M1 | 뉴리젼 아일랜드. 로그인 뒤 캐릭터, 시작의 언덕·니나·베일리, 직업 선택, 네 갈래 길, 마을행 출구 → `NewLegionStory-M1-GDD.md` | 🔨 active |
 | M2 | 직업별 마을과 첫 사냥터. 퀘스트가 있고, 사냥은 자유 육성 | planned |
 | M3 | 두 번째 큰 대륙 | candidate |
 

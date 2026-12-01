@@ -1,7 +1,7 @@
 # New Legion Story — Phase 1 detailed plan
 
 > 🔖 **AI note — resuming?** If you're reading this in a new session to continue the build, load the `msw-planning` skill FIRST and resume through it (read `Archive/As-built.md` + the GDD → reconstruct state) — don't treat this as plain implementation and start editing straight from this doc. **Before implementing tasks or updating any `⬜/🟡/✅` state, Read the skill's `references/build-management.md` IN FULL** (state rules · completion cleanups · revision flow).
-> Parent doc: NewLegionStory-M1-GDD.md · This Phase's goal: 로그인으로 캐릭터를 만들거나 고르고, 게임을 시작하면 뉴리젼 아일랜드에서 태어난다.
+> Parent doc: NewLegionStory-M1-GDD.md · This Phase's goal: 로그인으로 캐릭터를 만들거나 고르고, 게임을 시작하면 시작의 언덕에서 태어난다.
 > **Skills to reference (this Phase)**: `msw-ui-system` · `msw-general` `references/builder-protocol.md` + `builder-protocol-ui.md` · `msw-scripting` `references/datastorage.md` · `references/verify-checklist.md` · `msw-avatar`
 
 걷기, 점프, 직업 선택, 마을 맵, 몬스터, 기본 공격은 이 Phase에 없다. 걷기와 직업 선택은 Phase 2다.
@@ -14,7 +14,7 @@
 - ⬜ 월드에 들어오면 로그인 버튼이 있는 입장 화면이 나온다
 - ⬜ 캐릭터를 만들 때 닉네임 중복을 확인하고 기본 외형을 고른다
 - ⬜ 캐릭터 목록에서 게임을 시작하거나 캐릭터를 지운다
-- ⬜ 게임을 시작하면 `newregion-island`에서 태어나고 입장 화면은 닫힌다
+- ⬜ 게임을 시작하면 `HillOfBeginning`에서 태어나고 입장 화면은 닫힌다
 
 ## Task detail
 
@@ -48,14 +48,14 @@
 - **Dependencies**: 캐릭터 생성.
 - **Skills to reference (predicted)**: `msw-scripting` `references/datastorage.md`, `references/verify-checklist.md`.
 
-### 게임을 시작하면 `newregion-island`에서 태어나고 입장 화면은 닫힌다
+### 게임을 시작하면 `HillOfBeginning`에서 태어나고 입장 화면은 닫힌다
 
-- **Goal**: 시작을 누르면 입장 UI가 닫히고 플레이어는 `map/newregion-island.map`의 시작 위치에 있다. 출시 후 처음 들어가는 맵도 그 맵이다.
+- **Goal**: 시작을 누르면 입장 UI가 닫히고 플레이어는 시작의 언덕 `HillOfBeginning`의 시작 위치에 있다. 출시 후 처음 들어가는 맵도 그 맵이다.
 - **Required systems·components**: 시작 위치는 SpawnLocation. 출시용 시작 맵은 그 맵의 **Set Starting Map**. 메이커에서는 Hierarchy의 맵을 우클릭하거나 Window의 Map List에서 지정한다.
 - **Data**: 없음.
 - **UI**: 입장 화면은 닫힌다.
-- **Done (verification) criteria**: 시작 후 입장 버튼이 보이지 않고 플레이어가 `newregion-island`에 있다. 로그 `[VRF] born map=newregion-island`. 출시용 시작 맵 지정은 사용자가 Maker에서 한다.
-- **Dependencies**: 캐릭터 목록에서 시작. 발판이 없으면 공식 가이드대로 화면 한가운데에 놓일 수 있다. 발판 위에 서는 것은 Phase 2다.
+- **Done (verification) criteria**: 시작 후 입장 버튼이 보이지 않고 플레이어가 `HillOfBeginning`에 있다. 로그 `[VRF] born map=HillOfBeginning`. 맵 파일 생성과 출시용 시작 맵 지정은 사용자가 Maker에서 한다.
+- **Dependencies**: 캐릭터 목록에서 시작. 발판이 없으면 공식 가이드대로 화면 한가운데에 놓일 수 있다. 발판은 Phase 2의 맵을 만들 때 깐다.
 - **Skills to reference (predicted)**: `msw-defaultplayer`, `msw-general` `references/platform-maple.md`.
 
 ## Risks / cautions
