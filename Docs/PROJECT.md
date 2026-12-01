@@ -1,9 +1,10 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.4.1**
-- 상태: M1 기획서 작성됨. 구현 없음.
+- 문서 버전: **0.4.2**
+- 상태: M1은 뉴리젼 아일랜드만. Phase 1 상세 계획 작성됨. 구현 없음.
 - 스냅샷: [versions/v0.4.0.md](versions/v0.4.0.md)
 - 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
+- Phase 1: [NewLegionStory-M1-Phase1.md](NewLegionStory-M1-Phase1.md)
 - 로드맵: [NewLegionStory-Roadmap.md](NewLegionStory-Roadmap.md)
 - 갱신: 2026-12-01
 
