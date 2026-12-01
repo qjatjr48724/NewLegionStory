@@ -1,13 +1,15 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.3.0**
-- 상태: 컨셉 시드. 문서와 코드는 Cursor가 담당. GDD 없음. 게임 구현 없음.
-- 스냅샷: [versions/v0.3.0.md](versions/v0.3.0.md)
+- 문서 버전: **0.4.0**
+- 상태: M1 기획서 작성됨. 구현 없음.
+- 스냅샷: [versions/v0.4.0.md](versions/v0.4.0.md)
+- 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
+- 로드맵: [NewLegionStory-Roadmap.md](NewLegionStory-Roadmap.md)
 - 갱신: 2026-12-01
 
 ## 한 줄
 
-클래식 메이플의 이야기와 전투를 다른 스토리로 다시 쓰고, 스킬셋과 이펙트는 새로 만든다. 이미지와 스킬 이펙트는 AI로 제작한다.
+PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업이 갈라지고 각자 마을로 나가는 새 월드를 만든다.
 
 ## 확정
 
@@ -19,20 +21,17 @@
 | 4 | 스킬 이펙트를 포함한 연출은 새로 만든다 | 0.1.0 |
 | 5 | 이미지와 스킬 이펙트 제작은 AI를 주로 쓴다 | 0.1.0 |
 | 6 | 요구가 바뀌면 `Docs/` 버전과 git 태그로 남긴다 | 0.1.0 |
-| 7 | 문서 정리와 코드 구현은 Cursor가 한다. Claude Code는 연결하지 않는다. 무료 요금제로는 Claude Code를 쓸 수 없다 | 0.3.0 |
-
-## 추천, 아직 확정 아님
-
-클래식 메이플식 횡스크롤(점프, 사다리, 자유 배치 발판)이면 맵 타입은 **MapleTile (`TileMapMode` 0)** 이고, 움직이는 엔티티의 Body는 **RigidbodyComponent**다.
-
-이 값은 확정 전에 파일로 바꾸지 않는다. 모드 전환은 Maker 하이어라키에서 맵을 우클릭해 Switch 메뉴로 한다.
+| 7 | 문서 정리와 코드 구현은 Cursor가 한다. Claude Code는 연결하지 않는다 | 0.3.0 |
+| 8 | 느낌은 메이플랜드·메이플플래닛이다. 이야기와 스킬·이펙트는 새로 만들고, 몬스터·퀘스트 형식·지형은 필요할 때 기존 자원을 쓴다 | 0.4.0 |
+| 9 | 지금은 PC만. 큰 대륙 두 개 중 먼저 뉴리젼 아일랜드를 만든다 | 0.4.0 |
+| 10 | A에서 전사·궁수·도적·마법사를 고르고 B·C·D·E로 갈라진다. 섬 다음에는 직업별 마을과 자유 육성이다 | 0.4.0 |
+| 11 | 맵은 MapleTile (`TileMapMode` 0), Body는 `RigidbodyComponent`다. M1은 마을행 출구에서 끝난다 | 0.4.0 |
 
 ## 아직 정하지 않은 것
 
-- 세계관, 주인공, 세력
-- 한 판에서 반복하는 코어 루프
-- 첫 빌드 범위 (맵 수, 직업 수, 스킬 수)
-- PC / 모바일, 혼자 / 여럿
-- 직업 이름과 첫 스킬 목록
+- 네 마을의 고유 이름. 페리온·헤네시스·커닝시티·엘리니아는 구조 비유다
+- 주인공, 세력, 두 번째 대륙의 이름
+- 길마다 놓을 몬스터 종류와 수
+- 직업별 신규 스킬의 이름과 효과
 
-템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다.
+템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 첫 구현은 `TileMapTemplate`를 `newregion-island`로 바꿔 쓴다.
