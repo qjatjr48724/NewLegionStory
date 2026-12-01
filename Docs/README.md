@@ -1,6 +1,17 @@
 # 문서 지도
 
-Claude와 Cursor가 같이 보는 기준이다. 엔진 규칙(`AGENTS.md`)과 이 폴더의 역할은 나뉜다.
+Claude가 이 폴더를 정리한다. Cursor는 구현 전에 읽고, 문서 파일은 고치지 않는다. 엔진 규칙은 `AGENTS.md`에 있다.
+
+## 역할
+
+| 도구 | 하는 일 | 손대지 않는 곳 |
+|---|---|---|
+| Claude | `Docs/` 요구·스냅샷·CHANGELOG·HANDOFF, 문서 git 태그 | `RootDesk/`, `map/`, `ui/`, `Global/`, `Environment/` |
+| Cursor | `.mlua`, `.model`, `.map`, `.ui` 구현과 Maker 검증 | `Docs/`. 사용자가 Cursor 채팅에서 문서 수정을 명시한 경우만 예외 |
+
+연결은 같은 프로젝트 폴더와 git이다. Claude Code로 이 폴더를 열어야 `CLAUDE.md`가 적용된다. 두 채팅은 자동으로 공유되지 않는다. Claude는 Cursor의 구현을 git 로그로 문서에 반영한다.
+
+## 문서
 
 | 문서 | 역할 | 수정 |
 |---|---|---|
@@ -18,9 +29,11 @@ GDD가 생기면 `Docs/NewLegionStory-M1-GDD.md`와 `Docs/NewLegionStory-Roadmap
 
 | 자리 | 언제 | 예 |
 |---|---|---|
-| `0.x.0` minor | 요구가 늘거나 방향이 구체화됨 | 0.1.0 컨셉 → 0.2.0 코어 루프 확정 |
+| `0.x.0` minor | 요구가 늘거나 방향이 구체화됨 | 0.1.0 컨셉 → 0.2.0 역할 분리 |
 | `0.x.y` patch | 결정은 같고 표현만 고침. 스냅샷은 만들지 않고 CHANGELOG에만 적음 | 0.2.1 |
 | 방향이 갈림 | minor를 올리고, PROJECT의 결정 표에 이전 버전을 남김 | 맵 타입을 바꿈 |
+
+이 절차는 Claude가 수행한다.
 
 ## 요구를 바꿀 때의 절차
 

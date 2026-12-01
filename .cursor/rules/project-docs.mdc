@@ -1,14 +1,13 @@
 ---
-description: New Legion Story 요구 문서는 Docs가 단일 기준이다. 요구가 바뀌면 버전 스냅샷과 git 태그를 남긴다.
+description: Cursor는 코드를 구현한다. Docs 정리와 버전 스냅샷은 Claude가 한다.
 alwaysApply: true
 ---
 
-# 프로젝트 문서
+# 역할
 
-세션에서 요구를 읽거나 바꾸기 전에 `Docs/README.md`, `Docs/PROJECT.md`, `Docs/HANDOFF.md`를 본다.
-
-- 현재 요구의 기준은 `Docs/PROJECT.md`다.
-- 요구가 바뀌면 `Docs/README.md`의 절차대로 버전을 올리고 `Docs/versions/vX.Y.Z.md`를 새로 만든다. 이미 있는 버전 파일은 수정하지 않는다.
-- 기획 마크다운은 `Docs/`에만 둔다. `RootDesk/`에 두면 Maker 새로고침이 지운다.
-- `AGENTS.md`와 `CLAUDE.md`, `.cursorrules`의 mswai 관리 블록은 수정하지 않는다.
-- `.cursor/mcp.json`과 `.mswai/`는 커밋하지 않는다.
+- 구현 전에 `Docs/PROJECT.md`와 `Docs/HANDOFF.md`를 읽는다.
+- 코드(`.mlua`, `.model`, `.map`, `.ui`)와 Maker 검증은 이 세션이 한다.
+- `Docs/` 수정, 버전 스냅샷, CHANGELOG, HANDOFF는 Claude가 한다.
+- 사용자가 이 채팅에서 문서를 고치라고 한 경우에만 `Docs/`를 수정한다.
+- 구현 커밋은 문서 커밋과 분리하고, 본문에 따른 문서 버전을 적는다.
+- `.cursor/mcp.json`, `.mcp.json`, `.mswai/`는 커밋하지 않는다.
