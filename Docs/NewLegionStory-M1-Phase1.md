@@ -11,20 +11,20 @@
 > States: ⬜ not started · 🟡 implemented (untested) · ✅ tested.
 > All items start ⬜. Mark 🟡 when built, ✅ only after verification passes.
 
-- ⬜ 맵 이름을 `newregion-island`로 바꾼다
+- ⬜ `map/newresion-island.map`을 섹터에 등록한다
 - ⬜ 발판 위에서 걷고 점프한다
 - ⬜ A에서 직업을 고르면 그 입구만 열린다
 
 ## Task detail
 
-### 맵 이름을 `newregion-island`로 바꾼다
+### `map/newresion-island.map`을 섹터에 등록한다
 
-- **Goal**: 섬 작업을 `TileMapTemplate`가 아니라 `newregion-island`에서 한다. `MapComponent.TileMapMode`는 0이다.
-- **Required systems·components**: `MapBuilder`. 맵 파일 `map/newregion-island.map`. 섹터 항목 `map://newregion-island`.
+- **Goal**: 이후 작업은 사용자가 만든 `map/newresion-island.map`에서 한다. `TileMapMode` 0은 확인했다. 남은 일은 섹터 등록이다.
+- **Required systems·components**: 섹터 항목 `map://newresion-island`.
 - **Data**: 없음.
 - **UI**: 없음.
-- **Done (verification) criteria**: `MapBuilder.read().getTileMapMode()`가 0이다. 섹터에 `map://newregion-island`가 있다. `Global/` 수정은 Maker에서 사용자가 하고, 그 뒤 새로고침으로 확인한다.
-- **Dependencies**: 없음.
+- **Done (verification) criteria**: `Global/SectorConfig.config`의 entries에 `map://newresion-island`가 있다. 등록은 Maker에서 사용자가 한다.
+- **Dependencies**: 없음. 맵 파일과 `TileMapMode` 0은 2026-12-01에 확인했다. 발판은 아직 0개다.
 - **Skills to reference (predicted)**: `msw-general` `references/entity.md`, `references/builder-protocol-map.md`, `references/platform.md` §4.
 
 ### 발판 위에서 걷고 점프한다
@@ -34,7 +34,7 @@
 - **Data**: 없음. 속도는 DefaultPlayer 기본값에서 시작한다.
 - **UI**: 없음.
 - **Done (verification) criteria**: 플레이 후 좌우 이동과 점프가 보이고, 콘솔에 `[LEA-3004]`가 없다. 발판 밖으로 떨어지면 다시 서는 위치는 이 과제에서 정하지 않는다.
-- **Dependencies**: 맵 이름 변경.
+- **Dependencies**: 섹터 등록. 이동을 보려면 그 전에 발판이 필요하다.
 - **Skills to reference (predicted)**: `msw-defaultplayer`, `msw-general` `references/platform-maple.md`.
 
 ### A에서 직업을 고르면 그 입구만 열린다

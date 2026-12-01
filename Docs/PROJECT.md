@@ -1,6 +1,6 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.4.2**
+- 문서 버전: **0.4.3**
 - 상태: M1은 뉴리젼 아일랜드만. Phase 1 상세 계획 작성됨. 구현 없음.
 - 스냅샷: [versions/v0.4.0.md](versions/v0.4.0.md)
 - 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
@@ -36,4 +36,4 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 - 길마다 놓을 몬스터 종류와 수
 - 직업별 신규 스킬의 이름과 효과
 
-템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 첫 구현은 `TileMapTemplate`를 `newregion-island`로 바꿔 쓴다.
+템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 첫 구현 맵은 사용자가 만든 `map/newresion-island.map`이다. `TileMapMode`는 0이다. 섹터 등록은 아직이다.
