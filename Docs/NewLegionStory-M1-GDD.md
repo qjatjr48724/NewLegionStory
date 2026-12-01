@@ -13,7 +13,7 @@
 
 | Item | Decision | Notes |
 |---|---|---|
-| Camera/map mode | MapleTile (`TileMapMode` 0) | Body는 `RigidbodyComponent`. 발판은 `FootholdComponent`. 작업 맵은 `map/newresion-island.map`. 2026-12-01에 `TileMapMode` 0을 확인했다 |
+| Camera/map mode | MapleTile (`TileMapMode` 0) | Body는 `RigidbodyComponent`. 발판은 `FootholdComponent`. 작업 맵은 `map/newregion-island.map`. 2026-12-01에 `TileMapMode` 0을 확인했다 |
 | Player | DefaultPlayer | 좌우 이동, 점프, 기본 공격. 전직 외형과 스킬 연출은 이 마일스톤에서 자리만 잡는다 |
 | 진행 구조 | 판이 없다 | 한 판이 끝나고 리셋되지 않는다. 접속해서 섬을 지나 마을로 이어 간다 |
 | 섬을 처음 걷는 시간 | 한 직업 길 기준 10–20분 (가안) | 제한 시간이 아니다. 숫자를 플레이로 맞춘다 |
@@ -62,7 +62,7 @@
 
 ### Phase 1 — 움직이고 직업을 고른다
 
-- ⬜ `map/newresion-island.map`을 섹터에 등록한다. 맵 파일은 있고 `TileMapMode`는 0이다. `Global/` 섹터 등록은 Maker에서 사용자가 한다
+- ⬜ `map/newregion-island.map`을 섹터에 등록한다. 맵 파일은 있고 `TileMapMode`는 0이다. `Global/` 섹터 등록은 Maker에서 사용자가 한다
 - ⬜ 플레이어가 발판 위에서 좌우로 걷고 점프한다
 - ⬜ A에서 네 직업 중 하나를 고르면 그 값이 남고, 그 직업 입구만 열린다
 
@@ -107,4 +107,4 @@ Phase 1–2는 직업 넷과 전사 길 순서를 스크립트에 둔다. Phase 
 |---|---|---|---|---|
 | 2026-12-01 | Add | M1 기획서를 새로 작성 | 클래식 메이플형 시작 섬과 네 직업 갈래가 확정됨 | 체크리스트는 모두 ⬜. 구현 없음 |
 | 2026-12-01 | Modify | 이번 구현은 마을 맵 없이 뉴리젼 아일랜드만 | 사용자가 섬까지만 먼저 만들자고 확인함 | 체크리스트 상태 변화 없음. Phase 1 상세 계획 추가 |
-| 2026-12-01 | Modify | 작업 맵 파일을 `map/newresion-island.map`으로 확정 | 사용자가 그 이름으로 맵을 새로 만들었다. `TileMapMode` 0 | 템플릿 이름 변경 과제는 섹터 등록으로 바뀜. 상태는 ⬜ |
+| 2026-12-01 | Modify | 작업 맵 파일을 `map/newregion-island.map`으로 확정 | 사용자가 그 이름으로 맵을 새로 만들었다. `TileMapMode` 0 | 템플릿 이름 변경 과제는 섹터 등록으로 바뀜. 상태는 ⬜ |

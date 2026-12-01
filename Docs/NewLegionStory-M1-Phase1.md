@@ -11,19 +11,19 @@
 > States: ⬜ not started · 🟡 implemented (untested) · ✅ tested.
 > All items start ⬜. Mark 🟡 when built, ✅ only after verification passes.
 
-- ⬜ `map/newresion-island.map`을 섹터에 등록한다
+- ⬜ `map/newregion-island.map`을 섹터에 등록한다
 - ⬜ 발판 위에서 걷고 점프한다
 - ⬜ A에서 직업을 고르면 그 입구만 열린다
 
 ## Task detail
 
-### `map/newresion-island.map`을 섹터에 등록한다
+### `map/newregion-island.map`을 섹터에 등록한다
 
-- **Goal**: 이후 작업은 사용자가 만든 `map/newresion-island.map`에서 한다. `TileMapMode` 0은 확인했다. 남은 일은 섹터 등록이다.
-- **Required systems·components**: 섹터 항목 `map://newresion-island`.
+- **Goal**: 이후 작업은 사용자가 만든 `map/newregion-island.map`에서 한다. `TileMapMode` 0은 확인했다. 남은 일은 섹터 등록이다.
+- **Required systems·components**: 섹터 항목 `map://newregion-island`.
 - **Data**: 없음.
 - **UI**: 없음.
-- **Done (verification) criteria**: `Global/SectorConfig.config`의 entries에 `map://newresion-island`가 있다. 등록은 Maker에서 사용자가 한다.
+- **Done (verification) criteria**: `Global/SectorConfig.config`의 entries에 `map://newregion-island`가 있다. 등록은 Maker에서 사용자가 한다.
 - **Dependencies**: 없음. 맵 파일과 `TileMapMode` 0은 2026-12-01에 확인했다. 발판은 아직 0개다.
 - **Skills to reference (predicted)**: `msw-general` `references/entity.md`, `references/builder-protocol-map.md`, `references/platform.md` §4.
 
