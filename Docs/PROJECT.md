@@ -1,8 +1,8 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.4.4**
-- 상태: M1은 뉴리젼 아일랜드만. Phase 1 상세 계획 작성됨. 구현 없음.
-- 스냅샷: [versions/v0.4.0.md](versions/v0.4.0.md)
+- 문서 버전: **0.5.0**
+- 상태: M1은 뉴리젼 아일랜드만. 입장과 캐릭터 생성이 Phase 1이다. 구현 없음.
+- 스냅샷: [versions/v0.5.0.md](versions/v0.5.0.md)
 - 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
 - Phase 1: [NewLegionStory-M1-Phase1.md](NewLegionStory-M1-Phase1.md)
 - 로드맵: [NewLegionStory-Roadmap.md](NewLegionStory-Roadmap.md)
@@ -28,6 +28,7 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 | 10 | A에서 전사·궁수·도적·마법사를 고르고 B·C·D·E로 갈라진다. 섬 다음에는 직업별 마을과 자유 육성이다 | 0.4.0 |
 | 11 | 맵은 MapleTile (`TileMapMode` 0), Body는 `RigidbodyComponent`다. M1의 개발 범위는 마을행 출구까지다 | 0.4.0 |
 | 12 | 판이 없다. 점수로 승패가 갈리거나 한 판이 리셋되지 않고, 섬에서 마을로 이어 간다 | 0.4.1 |
+| 13 | 월드 입장 후 로그인 버튼으로 캐릭터를 만들거나 고르고, 시작하면 뉴리젼 아일랜드에서 태어난다. 닉네임은 중복될 수 없다 | 0.5.0 |
 
 ## 아직 정하지 않은 것
 
@@ -36,4 +37,4 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 - 길마다 놓을 몬스터 종류와 수
 - 직업별 신규 스킬의 이름과 효과
 
-템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 첫 구현 맵은 사용자가 만든 `map/newregion-island.map`이다. `TileMapMode`는 0이다. 섹터 등록은 아직이다.
+템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 첫 시작 맵은 사용자가 만든 `map/newregion-island.map`이다. `TileMapMode`는 0이다. 출시용 시작 맵은 Maker의 Set Starting Map으로 지정한다. 기본 외형 후보와 캐릭터 수 상한은 아직 없다.

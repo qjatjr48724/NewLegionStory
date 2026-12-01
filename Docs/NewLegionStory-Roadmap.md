@@ -13,7 +13,7 @@
 
 | M | Theme (one line) | Status |
 |---|---|---|
-| M1 | 뉴리젼 아일랜드. 직업 선택, 조작 튜토리얼, 네 갈래 길, 마을행 출구 → `NewLegionStory-M1-GDD.md` | 🔨 active |
+| M1 | 뉴리젼 아일랜드. 로그인 뒤 캐릭터 생성, 직업 선택, 조작 튜토리얼, 네 갈래 길, 마을행 출구 → `NewLegionStory-M1-GDD.md` | 🔨 active |
 | M2 | 직업별 마을과 첫 사냥터. 퀘스트가 있고, 사냥은 자유 육성 | planned |
 | M3 | 두 번째 큰 대륙 | candidate |
 
