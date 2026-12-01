@@ -1,0 +1,14 @@
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.log
+
+# Maker local runtime (LSP, logs, lock). Keep the ignore rule itself.
+.mswai/**
+!.mswai/.gitignore
+
+# Local MCP credentials. Do not commit.
+.cursor/mcp.json
+.mcp.json
