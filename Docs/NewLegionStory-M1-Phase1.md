@@ -32,9 +32,9 @@
 
 - **Goal**: 목록의 생성 버튼으로 닉네임을 정하고, 중복이 아니면 기본 외형 하나를 고른 뒤 만든다. 같은 닉네임은 만들 수 없다.
 - **Required systems·components**: 서버에서만 저장한다. 닉네임 장부는 `GlobalDataStorage`. 그 계정의 캐릭터 목록은 `UserDataStorage`. 외형은 DefaultPlayer의 프리셋이다.
-- **Data**: 닉네임 키 하나당 주인 하나. 캐릭터는 닉네임과 고른 외형을 남긴다. 빈 닉네임은 거절한다. 외형 후보의 개수와 모습은 아직 정하지 않았다.
+- **Data**: 닉네임 키 하나당 주인 하나. 캐릭터는 닉네임과 고른 외형을 남긴다. 한글만 2~8자, 영문만 4~16자다. 혼용, 숫자, 공백, 특수문자는 거절한다. 영문 중복은 소문자로 맞춘다. 외형 후보의 개수와 모습은 아직 정하지 않았다.
 - **UI**: 닉네임 입력, 중복 확인, 외형 선택, 생성.
-- **Done (verification) criteria**: 새 닉네임은 만들어지고, 이미 있는 닉네임은 거절된다. 로그에 `[VRF] create nickname=<이름> ok` 또는 `[VRF] create nickname=<이름> duplicate`가 남는다.
+- **Done (verification) criteria**: 새 닉네임은 만들어지고, 이미 있는 닉네임과 길이·문자 규칙에 어긋난 닉네임은 거절된다. 로그에 `[VRF] create nickname=<이름> ok`, `duplicate`, `invalid` 중 하나가 남는다.
 - **Dependencies**: 입장 화면.
 - **Skills to reference (predicted)**: `msw-scripting` `references/datastorage.md`, `msw-avatar`.
 

@@ -1,12 +1,12 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.5.0**
+- 문서 버전: **0.6.0**
 - 상태: M1은 뉴리젼 아일랜드만. 입장과 캐릭터 생성이 Phase 1이다. 구현 없음.
-- 스냅샷: [versions/v0.5.0.md](versions/v0.5.0.md)
+- 스냅샷: [versions/v0.6.0.md](versions/v0.6.0.md)
 - 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
 - Phase 1: [NewLegionStory-M1-Phase1.md](NewLegionStory-M1-Phase1.md)
 - 로드맵: [NewLegionStory-Roadmap.md](NewLegionStory-Roadmap.md)
-- 갱신: 2026-12-01
+- 갱신: 2026-12-02
 
 ## 한 줄
 
@@ -29,6 +29,7 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 | 11 | 맵은 MapleTile (`TileMapMode` 0), Body는 `RigidbodyComponent`다. M1의 개발 범위는 마을행 출구까지다 | 0.4.0 |
 | 12 | 판이 없다. 점수로 승패가 갈리거나 한 판이 리셋되지 않고, 섬에서 마을로 이어 간다 | 0.4.1 |
 | 13 | 월드 입장 후 로그인 버튼으로 캐릭터를 만들거나 고르고, 시작하면 뉴리젼 아일랜드에서 태어난다. 닉네임은 중복될 수 없다 | 0.5.0 |
+| 14 | 닉네임은 한글만 2~8자이거나 영문만 4~16자다. 섞기, 숫자, 공백, 특수문자는 안 된다. 영문 중복은 소문자로 맞춘다 | 0.6.0 |
 
 ## 아직 정하지 않은 것
 
