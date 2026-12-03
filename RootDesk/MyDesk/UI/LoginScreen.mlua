@@ -10,6 +10,51 @@ script LoginScreen extends Logic
 	property ButtonComponent createButton = "74d62ed0-4acf-4427-9f52-8f51cdc3ebd9"
 	property ButtonComponent deleteButton = "d10773b5-4fb9-4b37-853e-4a3b44ca14f3"
 	property ButtonComponent startButton = "5c845839-fa2c-410c-a443-d394787195e8"
+	property Entity characterCreate = "f222ad6e-698f-489f-b96a-2c590ee5a219"
+	property UITransformComponent createFigureTf = "28a194da-0dcb-4eb3-898c-7c52ca18915f"
+	property CanvasGroupComponent createFigureFade = "28a194da-0dcb-4eb3-898c-7c52ca18915f"
+	property AvatarGUIRendererComponent previewAvatar = "28a194da-0dcb-4eb3-898c-7c52ca18915f"
+	property TextGUIRendererInputComponent nameInput = "18301556-a455-4619-bbca-bf975b8c3625"
+	property TextGUIRendererComponent nameStatus = "18bc3693-e0eb-401a-baf2-f099d442987a"
+	property ButtonComponent checkButton = "cff30760-837c-4cb8-8a62-2049222cf657"
+	property ButtonComponent maleButton = "17294b77-cb45-4e52-960d-ee27bf2fc333"
+	property ButtonComponent femaleButton = "dea7380f-e2cc-4f6e-a4d3-01bdd79909e1"
+	property ButtonComponent hairPrev = "82b115fb-f965-4eff-97b9-aec6e435f2d8"
+	property ButtonComponent hairNext = "2d488429-ad5e-47bb-a901-a3cd0a2bf045"
+	property TextGUIRendererComponent hairValue = "c8994b0f-c0c4-4bae-9c63-c1d2cbbffc23"
+	property ButtonComponent colorPrev = "cd674e43-2ac0-457b-8a50-dc0dac930579"
+	property ButtonComponent colorNext = "a00d033a-efa6-4c2a-a296-4253fd820aed"
+	property SpriteGUIRendererComponent colorChip = "82df958b-2e7d-456d-b5bc-b1bb85bf01c3"
+	property ButtonComponent topPrev = "5ab247d2-1a31-4381-8784-37c7d3208677"
+	property ButtonComponent topNext = "70758c4d-39d3-4783-a06a-bb8a6c489a68"
+	property TextGUIRendererComponent topValue = "8c212d8b-c4b2-48c4-9c3a-5737a44f1845"
+	property ButtonComponent bottomPrev = "fb7eda4a-ad8d-454b-a6cc-2008e007acfa"
+	property ButtonComponent bottomNext = "13bc6d62-5c7b-47e1-bc6b-3fa120df48c6"
+	property TextGUIRendererComponent bottomValue = "5018f10c-7a82-4376-b09b-fe7c245a85fc"
+	property ButtonComponent shoePrev = "bb4fdbc9-77b3-4271-b37a-2585c3f0ef98"
+	property ButtonComponent shoeNext = "80a481fa-23ea-4a8c-a709-025ab10900b1"
+	property TextGUIRendererComponent shoeValue = "b395c9f1-025c-4619-9cf7-bf2efd0b9523"
+	property ButtonComponent facePrev = "e69d7461-7c0e-4b39-909a-44f9326124ad"
+	property ButtonComponent faceNext = "1c0f3350-0564-42ca-80f7-b9376d2f2e50"
+	property TextGUIRendererComponent faceValue = "18a62219-9485-40e9-b537-33457eb777a7"
+	property ButtonComponent weaponPrev = "27aa13df-c8e7-40ea-8fef-f0d28d4143d6"
+	property ButtonComponent weaponNext = "cb4ae6f8-5f9c-4f18-bb78-309add34dede"
+	property TextGUIRendererComponent weaponValue = "2be7c9b4-7e9e-4752-bcc0-d88142eef6aa"
+	property integer gender = 0
+	property integer hairIndex = 1
+	property integer colorIndex = 1
+	property integer topIndex = 1
+	property integer bottomIndex = 1
+	property integer shoeIndex = 1
+	property integer faceIndex = 1
+	property integer weaponIndex = 1
+	property UITransformComponent createPanelTf = "9740761b-d166-4490-97a2-1503d049c919"
+	property CanvasGroupComponent createPanelFade = "9740761b-d166-4490-97a2-1503d049c919"
+	property ButtonComponent backButton = "80e11827-ebbd-4930-8a48-870ba6bae15e"
+	property any panelMoveTween = nil
+	property any panelFadeTween = nil
+	property any figureTween = nil
+	property any figureFadeTween = nil
 	property integer selectedSlot = 0
 
 	@ExecSpace("ClientOnly")
@@ -17,9 +62,18 @@ script LoginScreen extends Logic
 		-- Shows the login screen, then wires the three character slots.
 		log("[VRF] screen=login")
 		self.characterList.Enable = false
+		self.characterCreate.Enable = false
 		self.loginView.Enable = true
+		local panelPos = self.createPanelTf.anchoredPosition
+		self._T.panelRest = Vector2(panelPos.x, panelPos.y)
 		self.selectedSlot = 0
+		self.gender = 0
+		self.weaponIndex = 1
+		self:ApplyGenderDefaults()
 		self._T.callbacks = {}
+		self._T.takenNames = {}
+		self:BuildLooks()
+		self:UpdateCreateControls()
 		local openHandler = self.loginButton.Entity:ConnectEvent(ButtonClickEvent, function()
 			self:OpenCharacterList()
 		end)
@@ -48,12 +102,86 @@ script LoginScreen extends Logic
 			self:StartSelected()
 		end)
 		table.insert(self._T.callbacks, { button = self.startButton, callback = startHandler })
+		local backHandler = self.backButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CloseCharacterCreate()
+		end)
+		table.insert(self._T.callbacks, { button = self.backButton, callback = backHandler })
+		local checkHandler = self.checkButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CheckName()
+		end)
+		table.insert(self._T.callbacks, { button = self.checkButton, callback = checkHandler })
+		local maleHandler = self.maleButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:SelectGender(0)
+		end)
+		table.insert(self._T.callbacks, { button = self.maleButton, callback = maleHandler })
+		local femaleHandler = self.femaleButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:SelectGender(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.femaleButton, callback = femaleHandler })
+		local hairPrevHandler = self.hairPrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftHair(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.hairPrev, callback = hairPrevHandler })
+		local hairNextHandler = self.hairNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftHair(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.hairNext, callback = hairNextHandler })
+		local colorPrevHandler = self.colorPrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftColor(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.colorPrev, callback = colorPrevHandler })
+		local colorNextHandler = self.colorNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftColor(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.colorNext, callback = colorNextHandler })
+		local topPrevHandler = self.topPrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftTop(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.topPrev, callback = topPrevHandler })
+		local topNextHandler = self.topNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftTop(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.topNext, callback = topNextHandler })
+		local bottomPrevHandler = self.bottomPrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftBottom(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.bottomPrev, callback = bottomPrevHandler })
+		local bottomNextHandler = self.bottomNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftBottom(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.bottomNext, callback = bottomNextHandler })
+		local shoePrevHandler = self.shoePrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftShoe(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.shoePrev, callback = shoePrevHandler })
+		local shoeNextHandler = self.shoeNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftShoe(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.shoeNext, callback = shoeNextHandler })
+		local facePrevHandler = self.facePrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftFace(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.facePrev, callback = facePrevHandler })
+		local faceNextHandler = self.faceNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftFace(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.faceNext, callback = faceNextHandler })
+		local weaponPrevHandler = self.weaponPrev.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftWeapon(-1)
+		end)
+		table.insert(self._T.callbacks, { button = self.weaponPrev, callback = weaponPrevHandler })
+		local weaponNextHandler = self.weaponNext.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ShiftWeapon(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.weaponNext, callback = weaponNextHandler })
 		self:RefreshSlots()
 	end
 
 	@ExecSpace("ClientOnly")
 	method void OpenCharacterList()
 		-- Closes the login view and opens the three character slots.
+		self:StopCreateMotion()
+		self.characterCreate.Enable = false
 		self.loginView.Enable = false
 		self.characterList.Enable = true
 		self.selectedSlot = 0
@@ -93,8 +221,382 @@ script LoginScreen extends Logic
 	end
 
 	@ExecSpace("ClientOnly")
+	method void BuildLooks()
+		self._T.maleHairs = {
+			{ label = "빡빡머리", ruids = { "692bba4337e54cca9c53dccbf3fb6e7f", "668e30af440c4134b5904aa00ba267e3", "fd1ed034f0fd4001baef18d0811e0646", "3b11130955df4af3966541d090ad6439", "aa0546137280419ab914c2a41591a4b1", "59c80827cb3f45df93c280c3123abdec", "f80fd445fbe34fcf976de477a57ae17e", "c0d58b3285834512a33f9306214485f0" }, colors = { "#838383", "#bb545e", "#d78637", "#ecce24", "#6eb25e", "#5582b9", "#7f5eb1", "#a79466" } },
+			{ label = "토벤헤어", ruids = { "29246028db7642baba92689a1ef777bb", "d3536052ff9a4d3fb8748dc464e6fd8b", "ec0ba57eb6b440398ca023912d9a6307", "76d17213c8274e6f988d82b94ba38d3b", "8f369bde3dea4010adc5bb7b114af49d", "497a3ffc40ce4d61a7cbbb17d9348112", "f52b79738eec4bf9a6b3760c037a10c9", "79d761febc59438dbcf8998469cfff31" }, colors = { "#191919", "#ab1921", "#cc6c09", "#d8b10a", "#60a926", "#2761a9", "#6e2f9c", "#8d6e41" } },
+			{ label = "텍스쳐 숏컷헤어", ruids = { "eea4765e32f840caa36b3bf10361d19a", "913aca5273654155ab9521fddcf252e6", "598836a7700b47b88cb17d7d197daeb3", "46c086a517d6410fa2e62e2f976878c5", "4dd457f8b3e94da196e5f851a29df83a", "040965cc51d0452c9ada85d199649a3d", "71f585c61b754339b7de52cf14f79c1c", "21a23406290e460f904895dd576ddcae" }, colors = { "#565661", "#d41000", "#e95a03", "#eaaf00", "#86ad18", "#1572b6", "#80239b", "#bc5c00" } },
+			{ label = "나랑헤어", ruids = { "51d66028443940e5bac33b375e2b51b0", "63a10f125a4f462fa71bce36d1995eef", "7dbde30b9efc491281818222a941b023", "95a5590119774915b4b4653e772996c7", "725721e8a36c423db9d45433e0f88928", "34e2af6e331c4aa69806c5771639c174", "6ca5151619d54f8aa68e7933b33ffc2d", "0714fc36486c4f8e8e9890a181690d59" }, colors = { "#3d3d3d", "#d05f85", "#e99775", "#eab88e", "#26b3a6", "#6892ef", "#9360bb", "#ca8086" } },
+		}
+		self._T.femaleHairs = {
+			{ label = "양갈래 머리", ruids = { "8fb89f8c73744d208c948f15c5fa8610", "8a350932e5504c72b6dabf5c67cc3c89", "c2f8adbe32e64df79d05e939c078da3a", "e76c407d24e144a78a7361297488fcf4", "12e9c1d34cc64fb9b003d916d15b55fa", "c65ca5535b3943d690d08e40ebca4d1f", "64130a7d3b4b4a8383897898569a90dd", "3a60f30462be4c2796623b8f47f885db" }, colors = { "#666666", "#c81d1d", "#c8681d", "#c8ad1d", "#a1c81d", "#1d80c8", "#8f37af", "#8d6437" } },
+			{ label = "꼬마야 헤어", ruids = { "b7ec88665cad4e26b93779b0e1a5a72d", "72a7a5a8e0574dee90f3e6e8359c14f4", "3611d0d74bca446ca97b9a39881e0287", "e653f84b6ac84b66917f07921dc575fd", "077b35556d93463ea3bd128e5c81fbc6", "b5f5ba8fbac74984b0b2078e28660ae4", "4d67f19d577446d5953f5e0722a48ded", "bc489ecf6517468386a9058ead55e833" }, colors = { "#2f2e2e", "#ea538f", "#f7b04e", "#f2c85e", "#76b77d", "#6d89e2", "#ae5fda", "#ac8166" } },
+			{ label = "생머리그녀 헤어", ruids = { "f59fc3f6f08a4ffabc1408446cee50a8", "7f960b35604d48c9a6b6b4a09b3a61b2", "3fcffcbfa3bb49419a86d7ba399b8edd", "05e3ad4231774f89bc2f08d45e957ac0", "1b328305a69d419a839012c08182e56b", "efa5be37454b41b19ab8e170f3af0005", "f7f2e2ba00a44d448e799da1ae4c853a", "2dc58d7ca2294f2090a5145d688b873b" }, colors = { "#442c3a", "#cc1a1e", "#e24504", "#e2b208", "#84a70a", "#3c97d5", "#a12fc3", "#d67209" } },
+		}
+		self._T.maleTops = {
+			{ label = "반팔 면티", ruid = "ae8d3590a96e48c3b7cd75d46ebd3f15" },
+			{ label = "하얀 면 나시", ruid = "b9ff114114a2473d8a76d75de39633ed" },
+			{ label = "회색 반팔 면티", ruid = "0f6cde6c490d4176988a9a4651459f0f" },
+		}
+		self._T.femaleTops = {
+			{ label = "노란 반팔 면티", ruid = "5dcea1068cc8417aa79d76554e7ce07a" },
+			{ label = "빨간 줄나시", ruid = "84d7e29d5567403691c022c6162ffc9c" },
+			{ label = "초록 반팔 면티", ruid = "3d91af69c6fb40a79d8d1075cd3bd884" },
+		}
+		self._T.maleBottoms = {
+			{ label = "갈색 면 반바지", ruid = "772e47a394214ae397fbc37805f095b8" },
+			{ label = "파란 청 반바지", ruid = "61f10ef0a6204e0ab6593bdf36fed3e5" },
+		}
+		self._T.femaleBottoms = {
+			{ label = "남색 미니 스커트", ruid = "ae63ca32c4c0455fb8c159ac6c84b0fc" },
+			{ label = "빨간 미니 스커트", ruid = "f845b75be03d46fdb685dd9fc65f608a" },
+		}
+		self._T.shoes = {
+			{ label = "가죽샌들", ruid = "202544d7095c42c5bfb3046619ab58cc" },
+			{ label = "노란 고무장화", ruid = "092eb437078a48a2b0373673416cee42" },
+			{ label = "빨간 고무장화", ruid = "8fadf886d86b4d80a891f32bb0abadb9" },
+			{ label = "파란 고무장화", ruid = "1caf1454526742ffb9691a0b09800af7" },
+		}
+		self._T.maleFaces = {
+			{ ruid = "a71a69ce68894ca8a8090ad49e31d137" },
+			{ ruid = "97e5fa959e274690937aa60b72c4280c" },
+			{ ruid = "5f00e246ce60412ebd3d41fb9f41fd02" },
+		}
+		self._T.femaleFaces = {
+			{ ruid = "508e3e0e21d74a8bb4b223eff5ed5d2d" },
+			{ ruid = "aa9962fee5f3452aa0ad4526f345acbd" },
+			{ ruid = "e8f502212bdc43c49fb5b2a6348d551d" },
+		}
+		self._T.weapons = {
+			{ label = "검", ruid = "9edfb2ac8d4948ae9d6d789c99e0b966" },
+			{ label = "몽둥이", ruid = "ce073997978f4248b03c628dad9bbe11" },
+			{ label = "손도끼", ruid = "5b0af54d1fd0489198f8c31183d130fa" },
+		}
+	end
+
+	@ExecSpace("ClientOnly")
+	method void PaintChoice(ButtonComponent button, boolean selected)
+		local sprite = button.Entity:GetComponent(SpriteGUIRendererComponent)
+		if sprite == nil then
+			return
+		end
+		if selected then
+			sprite.Color = Color(1, 0.93, 0.72, 1)
+		else
+			sprite.Color = Color(1, 1, 1, 1)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer WrapIndex(integer index, integer delta, integer count)
+		local nextIndex = index + delta
+		if nextIndex < 1 then
+			return count
+		end
+		if nextIndex > count then
+			return 1
+		end
+		return nextIndex
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateCreateControls()
+		local hairs = self._T.maleHairs
+		local tops = self._T.maleTops
+		local bottoms = self._T.maleBottoms
+		if self.gender == 1 then
+			hairs = self._T.femaleHairs
+			tops = self._T.femaleTops
+			bottoms = self._T.femaleBottoms
+		end
+		self:PaintChoice(self.maleButton, self.gender == 0)
+		self:PaintChoice(self.femaleButton, self.gender == 1)
+		local look = hairs[self.hairIndex]
+		self.hairValue.Text = look.label
+		self.colorChip.Color = Color.FromHexCode(look.colors[self.colorIndex])
+		self.topValue.Text = tops[self.topIndex].label
+		self.bottomValue.Text = bottoms[self.bottomIndex].label
+		self.shoeValue.Text = self._T.shoes[self.shoeIndex].label
+		self.faceValue.Text = "얼굴 " .. tostring(self.faceIndex)
+		self.weaponValue.Text = self._T.weapons[self.weaponIndex].label
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyHair()
+		local hairs = self._T.maleHairs
+		if self.gender == 1 then
+			hairs = self._T.femaleHairs
+		end
+		local look = hairs[self.hairIndex]
+		local tops = self._T.maleTops
+		local bottoms = self._T.maleBottoms
+		if self.gender == 1 then
+			tops = self._T.femaleTops
+			bottoms = self._T.femaleBottoms
+		end
+		local costume = self.previewAvatar.Entity:GetComponent(CostumeManagerComponent)
+		if costume == nil then
+			costume = self.previewAvatar.Entity:AddComponent(CostumeManagerComponent)
+			costume.UseCustomEquipOnly = true
+			costume.CustomBodyEquip = "3cf4cb29ae344577b9eed37e531688a4"
+		end
+		costume.CustomHairEquip = look.ruids[self.colorIndex]
+		costume.CustomCoatEquip = tops[self.topIndex].ruid
+		costume.CustomPantsEquip = bottoms[self.bottomIndex].ruid
+		local faces = self._T.maleFaces
+		if self.gender == 1 then
+			faces = self._T.femaleFaces
+		end
+		costume.CustomShoesEquip = self._T.shoes[self.shoeIndex].ruid
+		costume.CustomFaceEquip = faces[self.faceIndex].ruid
+		costume.CustomOneHandedWeaponEquip = self._T.weapons[self.weaponIndex].ruid
+		costume.CustomTwoHandedWeaponEquip = ""
+		log("[VRF] body gender=" .. tostring(self.gender) .. " hair=" .. look.label .. " face=" .. tostring(self.faceIndex) .. " faceRuid=" .. faces[self.faceIndex].ruid .. " top=" .. tops[self.topIndex].label .. " bottom=" .. bottoms[self.bottomIndex].label .. " shoe=" .. self._T.shoes[self.shoeIndex].label .. " weapon=" .. self._T.weapons[self.weaponIndex].label)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ApplyGenderDefaults()
+		self.colorIndex = 1
+		self.shoeIndex = 1
+		self.faceIndex = 1
+		if self.gender == 1 then
+			self.hairIndex = 1
+			self.topIndex = 1
+			self.bottomIndex = 1
+			return
+		end
+		self.hairIndex = 2
+		self.topIndex = 1
+		self.bottomIndex = 2
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectGender(integer nextGender)
+		self.gender = nextGender
+		self:ApplyGenderDefaults()
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftHair(integer delta)
+		local hairs = self._T.maleHairs
+		if self.gender == 1 then
+			hairs = self._T.femaleHairs
+		end
+		self.hairIndex = self:WrapIndex(self.hairIndex, delta, #hairs)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftColor(integer delta)
+		local hairs = self._T.maleHairs
+		if self.gender == 1 then
+			hairs = self._T.femaleHairs
+		end
+		self.colorIndex = self:WrapIndex(self.colorIndex, delta, #hairs[self.hairIndex].colors)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftTop(integer delta)
+		local tops = self._T.maleTops
+		if self.gender == 1 then
+			tops = self._T.femaleTops
+		end
+		self.topIndex = self:WrapIndex(self.topIndex, delta, #tops)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftBottom(integer delta)
+		local bottoms = self._T.maleBottoms
+		if self.gender == 1 then
+			bottoms = self._T.femaleBottoms
+		end
+		self.bottomIndex = self:WrapIndex(self.bottomIndex, delta, #bottoms)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftShoe(integer delta)
+		self.shoeIndex = self:WrapIndex(self.shoeIndex, delta, #self._T.shoes)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftFace(integer delta)
+		local faces = self._T.maleFaces
+		if self.gender == 1 then
+			faces = self._T.femaleFaces
+		end
+		self.faceIndex = self:WrapIndex(self.faceIndex, delta, #faces)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ShiftWeapon(integer delta)
+		self.weaponIndex = self:WrapIndex(self.weaponIndex, delta, #self._T.weapons)
+		self:UpdateCreateControls()
+		self:ApplyHair()
+	end
+
+	@ExecSpace("ClientOnly")
+	method integer ClassifyName(string text)
+		local i = 1
+		local count = 0
+		local kind = 0
+		local total = string.len(text)
+		while i <= total do
+			local b = string.byte(text, i)
+			if (b >= 65 and b <= 90) or (b >= 97 and b <= 122) then
+				if kind == 1 then
+					return 0
+				end
+				kind = 2
+				count = count + 1
+				i = i + 1
+			elseif b >= 234 and b <= 237 and i + 2 <= total then
+				local b2 = string.byte(text, i + 1)
+				local b3 = string.byte(text, i + 2)
+				if b2 < 128 or b2 > 191 or b3 < 128 or b3 > 191 then
+					return 0
+				end
+				if b == 234 and b2 < 176 then
+					return 0
+				end
+				if b == 237 and (b2 > 158 or (b2 == 158 and b3 > 163)) then
+					return 0
+				end
+				if kind == 2 then
+					return 0
+				end
+				kind = 1
+				count = count + 1
+				i = i + 3
+			else
+				return 0
+			end
+		end
+		if kind == 1 and count >= 2 and count <= 8 then
+			return 1
+		end
+		if kind == 2 and count >= 4 and count <= 16 then
+			return 2
+		end
+		return 0
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CheckName()
+		local name = self.nameInput.Text
+		if name == nil then
+			name = ""
+		end
+		local kind = self:ClassifyName(name)
+		if kind == 0 then
+			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] name-check=bad")
+			return
+		end
+		local key = name
+		if kind == 2 then
+			key = string.lower(name)
+		end
+		if self._T.takenNames[key] ~= nil then
+			self.nameStatus.Text = "이미 있는 이름입니다"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] name-check=dup")
+			return
+		end
+		self.nameStatus.Text = "사용할 수 있는 이름입니다"
+		self.nameStatus.FontColor = Color(0.22, 0.38, 0.18, 1)
+		log("[VRF] name-check=ok")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StopCreateMotion()
+		self._T.createMotion = (self._T.createMotion or 0) + 1
+		if self.panelMoveTween ~= nil then
+			self.panelMoveTween:Stop()
+			self.panelMoveTween = nil
+		end
+		if self.panelFadeTween ~= nil then
+			self.panelFadeTween:Stop()
+			self.panelFadeTween = nil
+		end
+		if self.figureTween ~= nil then
+			self.figureTween:Stop()
+			self.figureTween = nil
+		end
+		if self.figureFadeTween ~= nil then
+			self.figureFadeTween:Stop()
+			self.figureFadeTween = nil
+		end
+	end
+
+	@ExecSpace("ClientOnly")
 	method void CreateCharacter()
+		-- Shows the character being made, then slides the nickname panel in from the right.
+		self:StopCreateMotion()
+		local motion = self._T.createMotion
+		self.loginView.Enable = false
+		self.characterList.Enable = false
+		self.characterCreate.Enable = true
+		local rest = self._T.panelRest
+		local startPos = Vector2(rest.x + 380, rest.y)
+		self.createPanelTf.anchoredPosition = startPos
+		self.createPanelFade.GroupAlpha = 0
+		self.createFigureTf.UIScale = Vector3(0.91, 0.91, 1)
+		self.createFigureFade.GroupAlpha = 0
+		self.nameStatus.Text = ""
+		self:UpdateCreateControls()
+		self:ApplyHair()
+		self.panelMoveTween = _TweenLogic:PlayTween(startPos, rest, 0.28, EaseType.BackEaseOut, function(v)
+			self.createPanelTf.anchoredPosition = v
+		end)
+		self.panelFadeTween = _TweenLogic:PlayTween(0, 1, 0.2, EaseType.QuadEaseOut, function(a)
+			self.createPanelFade.GroupAlpha = a
+		end)
+		self.figureTween = _TweenLogic:PlayTween(0.91, 1.08, 0.28, EaseType.BackEaseOut, function(s)
+			self.createFigureTf.UIScale = Vector3(s, s, 1)
+		end)
+		self.figureFadeTween = _TweenLogic:PlayTween(0, 1, 0.2, EaseType.QuadEaseOut, function(a)
+			self.createFigureFade.GroupAlpha = a
+		end)
+		self.panelMoveTween:SetOnEndCallback(function()
+			if self._T.createMotion ~= motion then
+				return
+			end
+			self:ApplyHair()
+			log("[VRF] create-panel=in")
+		end)
 		log("[VRF] screen=character-create")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CloseCharacterCreate()
+		self:StopCreateMotion()
+		local motion = self._T.createMotion
+		self.panelFadeTween = _TweenLogic:PlayTween(self.createPanelFade.GroupAlpha, 0, 0.15, EaseType.QuadEaseIn, function(a)
+			self.createPanelFade.GroupAlpha = a
+		end)
+		self.panelFadeTween:SetOnEndCallback(function()
+			if self._T.createMotion ~= motion then
+				return
+			end
+			self.characterCreate.Enable = false
+			self.characterList.Enable = true
+			self.createFigureTf.UIScale = Vector3(1.08, 1.08, 1)
+			log("[VRF] screen=character-list slots=3")
+		end)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -110,6 +612,7 @@ script LoginScreen extends Logic
 	@ExecSpace("ClientOnly")
 	method void OnEndPlay()
 		-- Drops every button callback when the world closes.
+		self:StopCreateMotion()
 		if self._T.callbacks == nil then
 			return
 		end
