@@ -1,0 +1,123 @@
+@Logic
+script LoginScreen extends Logic
+
+	property Entity loginView = "9338b123-4232-42bd-98d9-ee73d0542c76"
+	property Entity characterList = "f5d912bb-d532-4aa9-9c3a-0378e86c43bf"
+	property ButtonComponent loginButton = "e92c2c3f-93a0-4c8f-bb7a-720cde918db0"
+	property ButtonComponent slot1 = "04bc9e54-36e8-48da-addc-5aad66bf9ee4"
+	property ButtonComponent slot2 = "f158ca49-2767-4b73-9ab3-0bca395e4697"
+	property ButtonComponent slot3 = "3267afdc-237f-42aa-8712-1e66ba75311b"
+	property ButtonComponent createButton = "74d62ed0-4acf-4427-9f52-8f51cdc3ebd9"
+	property ButtonComponent deleteButton = "d10773b5-4fb9-4b37-853e-4a3b44ca14f3"
+	property ButtonComponent startButton = "5c845839-fa2c-410c-a443-d394787195e8"
+	property integer selectedSlot = 0
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- Shows the login screen, then wires the three character slots.
+		log("[VRF] screen=login")
+		self.characterList.Enable = false
+		self.loginView.Enable = true
+		self.selectedSlot = 0
+		self._T.callbacks = {}
+		local openHandler = self.loginButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:OpenCharacterList()
+		end)
+		table.insert(self._T.callbacks, { button = self.loginButton, callback = openHandler })
+		local slotHandler1 = self.slot1.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:SelectSlot(1)
+		end)
+		table.insert(self._T.callbacks, { button = self.slot1, callback = slotHandler1 })
+		local slotHandler2 = self.slot2.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:SelectSlot(2)
+		end)
+		table.insert(self._T.callbacks, { button = self.slot2, callback = slotHandler2 })
+		local slotHandler3 = self.slot3.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:SelectSlot(3)
+		end)
+		table.insert(self._T.callbacks, { button = self.slot3, callback = slotHandler3 })
+		local createHandler = self.createButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CreateCharacter()
+		end)
+		table.insert(self._T.callbacks, { button = self.createButton, callback = createHandler })
+		local deleteHandler = self.deleteButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:DeleteSelected()
+		end)
+		table.insert(self._T.callbacks, { button = self.deleteButton, callback = deleteHandler })
+		local startHandler = self.startButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:StartSelected()
+		end)
+		table.insert(self._T.callbacks, { button = self.startButton, callback = startHandler })
+		self:RefreshSlots()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OpenCharacterList()
+		-- Closes the login view and opens the three character slots.
+		self.loginView.Enable = false
+		self.characterList.Enable = true
+		self.selectedSlot = 0
+		self:RefreshSlots()
+		log("[VRF] screen=character-list slots=3")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SelectSlot(integer index)
+		self.selectedSlot = index
+		self:RefreshSlots()
+		log("[VRF] slot=" .. tostring(index))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshSlots()
+		self:SetSlotLook(self.slot1, 1)
+		self:SetSlotLook(self.slot2, 2)
+		self:SetSlotLook(self.slot3, 3)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetSlotLook(ButtonComponent button, integer index)
+		local figure = button.Entity:GetChildByName("Figure")
+		if figure == nil then
+			return
+		end
+		local sprite = figure:GetComponent(SpriteGUIRendererComponent)
+		if sprite == nil then
+			return
+		end
+		if index == self.selectedSlot then
+			sprite.Color = Color(1, 0.95, 0.7, 1)
+		else
+			sprite.Color = Color(1, 1, 1, 1)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CreateCharacter()
+		log("[VRF] screen=character-create")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DeleteSelected()
+		log("[VRF] delete slot=" .. tostring(self.selectedSlot))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StartSelected()
+		log("[VRF] start slot=" .. tostring(self.selectedSlot))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Drops every button callback when the world closes.
+		if self._T.callbacks == nil then
+			return
+		end
+		for i = 1, #self._T.callbacks do
+			local item = self._T.callbacks[i]
+			item.button.Entity:DisconnectEvent(ButtonClickEvent, item.callback)
+		end
+		self._T.callbacks = {}
+	end
+
+end
