@@ -1,13 +1,13 @@
 # New Legion Story — 현재 요구
 
-- 문서 버전: **0.7.0**
-- 상태: M1은 뉴리젼 아일랜드만. 입장 뒤 첫 맵은 시작의 언덕이다. 구현 없음.
-- 스냅샷: [versions/v0.7.0.md](versions/v0.7.0.md)
+- 문서 버전: **0.11.0**
+- 상태: M1은 뉴리젼 아일랜드만. 입장 화면과 캐릭터 선택 슬롯 6칸이 있다. 첫 맵은 시작의 언덕이다.
+- 스냅샷: [versions/v0.11.0.md](versions/v0.11.0.md)
 - 기획서: [NewLegionStory-M1-GDD.md](NewLegionStory-M1-GDD.md)
 - Phase 1: [NewLegionStory-M1-Phase1.md](NewLegionStory-M1-Phase1.md)
 - Phase 2: [NewLegionStory-M1-Phase2.md](NewLegionStory-M1-Phase2.md)
 - 로드맵: [NewLegionStory-Roadmap.md](NewLegionStory-Roadmap.md)
-- 갱신: 2026-12-02
+- 갱신: 2026-12-03
 
 ## 한 줄
 
@@ -32,6 +32,7 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 | 13 | 월드 입장 후 로그인 버튼으로 캐릭터를 만들거나 고르고, 시작하면 뉴리젼 아일랜드에서 태어난다. 닉네임은 중복될 수 없다 | 0.5.0 |
 | 14 | 닉네임은 한글만 2~8자이거나 영문만 4~16자다. 섞기, 숫자, 공백, 특수문자는 안 된다. 영문 중복은 소문자로 맞춘다 | 0.6.0 |
 | 15 | 캐릭터 시작 맵은 시작의 언덕 `HillOfBeginning`, 다음은 행운이 가득한 길 `LuckyRoad`(니나: 물약·버프), 그 다음은 베일리의 집 `BaileyHouse`(베일리: 착용·강화·분해)다 | 0.7.0 |
+| 16 | 캐릭터 선택 화면이 처음에 보여주는 칸은 3개다. 빈 칸은 월드에 있는 캐릭터 실루엣이 일자 판자 위에 서 있고, 배경 왼쪽 나무는 로그인 화면과 같다. 만들기, 삭제, 게임 시작은 나무 간판이다 | 0.11.0 |
 
 ## 아직 정하지 않은 것
 
@@ -42,4 +43,4 @@ PC용 클래식 메이플 조작으로, 뉴리젼 아일랜드에서 네 직업�
 - 사냥 버프의 확률과 시간, 강화 수치, 분해 결과
 - 베일리의 집 다음에 직업 갈래로 가는 길
 
-템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 디스크에 있는 작업 맵은 `map/newregion-island.map`이고 `TileMapMode`는 0이다. 기획상의 첫 시작 맵 아이디는 `HillOfBeginning`이다. 그 파일은 아직 없다. 기본 외형 후보와 캐릭터 수 상한은 아직 없다.
+템플릿이 넣어 둔 몬스터 AI 샘플과 맵 3개(`TileMapTemplate`, `RectTileMapTemplate`, `SideViewRectTileMapTemplate`)는 게임 컨텐츠가 아니다. 디스크에 있는 작업 맵은 `map/newregion-island.map`이고 `TileMapMode`는 0이다. 기획상의 첫 시작 맵 아이디는 `HillOfBeginning`이다. 그 파일은 아직 없다. 선택 화면이 처음에 보여주는 칸은 3개다. 기본 외형 후보는 아직 없다.
