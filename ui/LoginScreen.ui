@@ -306,12 +306,12 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 400.0,
-                "y": 230.0002
+                "x": 600.0,
+                "y": 360.0002
               },
               "OffsetMin": {
-                "x": -400.0,
-                "y": -189.9998
+                "x": -600.0,
+                "y": -319.9998
               },
               "Pivot": {
                 "x": 0.5,
@@ -895,10 +895,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "b98563beb08449e7b9e8b9e886811704"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -966,7 +966,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 2,
+          "displayOrder": 0,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -1090,10 +1090,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -1161,7 +1161,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 3,
+          "displayOrder": 1,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -1241,10 +1241,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "ef95d92979f946f8a88494fc68232c57"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -1400,6 +1400,157 @@
         }
       },
       {
+        "id": "bf050bd7-a0fd-40d6-9690-0d70aef90783",
+        "path": "/ui/LoginScreen/CharacterList/Slot1/Figure",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Figure",
+          "path": "/ui/LoginScreen/CharacterList/Slot1/Figure",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 60.0,
+                "y": -3.0
+              },
+              "OffsetMin": {
+                "x": -60.0,
+                "y": -173.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 120.0,
+                "y": 170.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -88.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -88.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "ef95d92979f946f8a88494fc68232c57"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 1,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "f158ca49-2767-4b73-9ab3-0bca395e4697",
         "path": "/ui/LoginScreen/CharacterList/Slot2",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
@@ -1410,7 +1561,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 4,
+          "displayOrder": 2,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -1490,10 +1641,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "ef95d92979f946f8a88494fc68232c57"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -1649,6 +1800,157 @@
         }
       },
       {
+        "id": "4018573b-f6d7-44a6-9982-171aa9c95e6e",
+        "path": "/ui/LoginScreen/CharacterList/Slot2/Figure",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Figure",
+          "path": "/ui/LoginScreen/CharacterList/Slot2/Figure",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 60.0,
+                "y": -3.0
+              },
+              "OffsetMin": {
+                "x": -60.0,
+                "y": -173.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 120.0,
+                "y": 170.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -88.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -88.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "ef95d92979f946f8a88494fc68232c57"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 1,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "3267afdc-237f-42aa-8712-1e66ba75311b",
         "path": "/ui/LoginScreen/CharacterList/Slot3",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
@@ -1659,7 +1961,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 5,
+          "displayOrder": 3,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -1739,10 +2041,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "ef95d92979f946f8a88494fc68232c57"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -1898,6 +2200,157 @@
         }
       },
       {
+        "id": "601f4ea1-0bfb-4a81-8f64-323890ca4e8a",
+        "path": "/ui/LoginScreen/CharacterList/Slot3/Figure",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Figure",
+          "path": "/ui/LoginScreen/CharacterList/Slot3/Figure",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 60.0,
+                "y": -3.0
+              },
+              "OffsetMin": {
+                "x": -60.0,
+                "y": -173.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 120.0,
+                "y": 170.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -88.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -88.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "ef95d92979f946f8a88494fc68232c57"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 1,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "294421fa-50fa-4c30-b727-d0c116519e09",
         "path": "/ui/LoginScreen/CharacterList/Slot4",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.UITouchReceiveComponent",
@@ -1908,7 +2361,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 6,
+          "displayOrder": 4,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -1988,10 +2441,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "df8aec7393104b30a8ed344a7bfe99f2"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -2157,7 +2610,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 7,
+          "displayOrder": 5,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -2237,10 +2690,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "df8aec7393104b30a8ed344a7bfe99f2"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -2406,7 +2859,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 8,
+          "displayOrder": 6,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -2486,10 +2939,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "df8aec7393104b30a8ed344a7bfe99f2"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -2655,7 +3108,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 9,
+          "displayOrder": 7,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -2735,10 +3188,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "2ce5f9a29bd44ccbbd2862e41c06d412"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -2904,7 +3357,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 10,
+          "displayOrder": 8,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -2984,10 +3437,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "2ce5f9a29bd44ccbbd2862e41c06d412"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -3153,7 +3606,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 11,
+          "displayOrder": 9,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
@@ -3233,10 +3686,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "2ce5f9a29bd44ccbbd2862e41c06d412"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -3392,459 +3845,6 @@
         }
       },
       {
-        "id": "bf050bd7-a0fd-40d6-9690-0d70aef90783",
-        "path": "/ui/LoginScreen/CharacterList/Slot1/Figure",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "Figure",
-          "path": "/ui/LoginScreen/CharacterList/Slot1/Figure",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 0,
-          "pathConstraints": "/////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "ActivePlatform": 255,
-              "AlignmentOption": 0,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 60.0,
-                "y": -3.0
-              },
-              "OffsetMin": {
-                "x": -60.0,
-                "y": -173.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 120.0,
-                "y": 170.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": -88.0
-              },
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": 0.0,
-                "y": -88.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "ef95d92979f946f8a88494fc68232c57"
-              },
-              "IgnoreMapLayerCheck": false,
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "MaterialId": "",
-              "OrderInLayer": 0,
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 1,
-              "SortingLayer": "UI",
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 120.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 3.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": false,
-              "Type": 0,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "4018573b-f6d7-44a6-9982-171aa9c95e6e",
-        "path": "/ui/LoginScreen/CharacterList/Slot2/Figure",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "Figure",
-          "path": "/ui/LoginScreen/CharacterList/Slot2/Figure",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 0,
-          "pathConstraints": "/////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "ActivePlatform": 255,
-              "AlignmentOption": 0,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 60.0,
-                "y": -3.0
-              },
-              "OffsetMin": {
-                "x": -60.0,
-                "y": -173.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 120.0,
-                "y": 170.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": -88.0
-              },
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": 0.0,
-                "y": -88.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "ef95d92979f946f8a88494fc68232c57"
-              },
-              "IgnoreMapLayerCheck": false,
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "MaterialId": "",
-              "OrderInLayer": 0,
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 1,
-              "SortingLayer": "UI",
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 120.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 3.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": false,
-              "Type": 0,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "601f4ea1-0bfb-4a81-8f64-323890ca4e8a",
-        "path": "/ui/LoginScreen/CharacterList/Slot3/Figure",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "Figure",
-          "path": "/ui/LoginScreen/CharacterList/Slot3/Figure",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 0,
-          "pathConstraints": "/////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "ActivePlatform": 255,
-              "AlignmentOption": 0,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 60.0,
-                "y": -3.0
-              },
-              "OffsetMin": {
-                "x": -60.0,
-                "y": -173.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 120.0,
-                "y": 170.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": -88.0
-              },
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": 0.0,
-                "y": -88.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "ef95d92979f946f8a88494fc68232c57"
-              },
-              "IgnoreMapLayerCheck": false,
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "MaterialId": "",
-              "OrderInLayer": 0,
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 1,
-              "SortingLayer": "UI",
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 120.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 3.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": false,
-              "Type": 0,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
         "id": "f222ad6e-698f-489f-b96a-2c590ee5a219",
         "path": "/ui/LoginScreen/CharacterCreate",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
@@ -3935,10 +3935,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "b98563beb08449e7b9e8b9e886811704"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4086,10 +4086,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "thumbnail://692bba4337e54cca9c53dccbf3fb6e7f"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4154,6 +4154,157 @@
         }
       },
       {
+        "id": "2ffd198c-d35a-4522-8c36-60e8b21d19a3",
+        "path": "/ui/LoginScreen/CharacterCreate/Aura",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "Aura",
+          "path": "/ui/LoginScreen/CharacterCreate/Aura",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null,
+            "root_entity_id": null,
+            "replaced_model_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 255,
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 145.0,
+                "y": -302.0
+              },
+              "OffsetMin": {
+                "x": -105.0,
+                "y": -350.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 250.0,
+                "y": 48.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 20.0,
+                "y": -326.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 20.0,
+                "y": -326.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "57239d91c0864bde9818c5c7d05cc04e"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "MaterialId": "",
+              "OrderInLayer": 0,
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "UI",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 120.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 3.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "9740761b-d166-4490-97a2-1503d049c919",
         "path": "/ui/LoginScreen/CharacterCreate/Panel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.CanvasGroupComponent",
@@ -4190,20 +4341,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 930.0,
-                "y": 400.0
+                "x": 903.0,
+                "y": 300.0
               },
               "OffsetMin": {
-                "x": 470.0,
-                "y": -500.0
+                "x": 413.0,
+                "y": -400.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 460.0,
-                "y": 900.0
+                "x": 490.0,
+                "y": 700.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -4213,7 +4364,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 700.0,
+                "x": 658.0,
                 "y": -50.0
               },
               "Rotation": {
@@ -4222,7 +4373,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 700.0,
+                "x": 658.0,
                 "y": -50.0,
                 "z": 0.0
               },
@@ -4244,10 +4395,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "af9be36600674f3d9f82b4970a80da53"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "3b219048c99643f1bd63dc11f56edcd7"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4348,20 +4499,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 180.0,
-                "y": 412.0
+                "x": 143.127136,
+                "y": 323.555542
               },
               "OffsetMin": {
-                "x": -180.0,
-                "y": 368.0
+                "x": -143.127136,
+                "y": 292.444458
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 360.0,
-                "y": 44.0
+                "x": 286.254272,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -4372,7 +4523,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": 390.0
+                "y": 308.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -4381,7 +4532,7 @@
               },
               "Position": {
                 "x": 0.0,
-                "y": 390.0,
+                "y": 308.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -4435,7 +4586,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "캐릭터 만들기",
+              "Text": "캐릭터 생성",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -4446,10 +4597,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4543,20 +4694,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 0.0,
-                "y": 330.0
+                "x": -3.298077E-06,
+                "y": 190.555557
               },
               "OffsetMin": {
-                "x": -200.0,
-                "y": 290.0
+                "x": -168.384872,
+                "y": 159.444443
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 200.0,
-                "y": 40.0
+                "x": 168.384872,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -4566,8 +4717,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -100.0,
-                "y": 310.0
+                "x": -84.1924438,
+                "y": 175.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -4575,8 +4726,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -100.0,
-                "y": 310.0,
+                "x": -84.1924438,
+                "y": 175.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -4641,10 +4792,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4738,20 +4889,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 200.0,
-                "y": 256.0
+                "x": 168.384872,
+                "y": 135.333344
               },
               "OffsetMin": {
-                "x": -200.0,
-                "y": 184.0
+                "x": -168.384872,
+                "y": 87.1111145
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 400.0,
-                "y": 72.0
+                "x": 336.769745,
+                "y": 48.22222
               },
               "UIMode": 1,
               "UIScale": {
@@ -4762,7 +4913,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": 220.0
+                "y": 111.222229
               },
               "Rotation": {
                 "x": 0.0,
@@ -4771,7 +4922,7 @@
               },
               "Position": {
                 "x": 0.0,
-                "y": 220.0,
+                "y": 111.222229,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -4792,10 +4943,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "a7928ea51274446898d8453eb96ee06f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "4f35f29cad9b49c9a7ebd8891de44f02"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -4845,7 +4996,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -4929,7 +5080,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 5,
+          "displayOrder": 3,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -4955,20 +5106,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -332.0
+                "x": 101.030922,
+                "y": -290.8889
               },
               "OffsetMin": {
-                "x": -120.0,
-                "y": -404.0
+                "x": -101.030922,
+                "y": -346.8889
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 240.0,
-                "y": 72.0
+                "x": 202.061844,
+                "y": 56.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -4979,7 +5130,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -410.0
+                "y": -318.8889
               },
               "Rotation": {
                 "x": 0.0,
@@ -4988,7 +5139,7 @@
               },
               "Position": {
                 "x": 0.0,
-                "y": -410.0,
+                "y": -318.8889,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -5009,10 +5160,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "2ce5f9a29bd44ccbbd2862e41c06d412"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "e1dc58abf1604665914e3342eba0ed06"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -5025,7 +5176,7 @@
               "OrderInLayer": 0,
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
@@ -5123,9 +5274,9 @@
               "FaceDilate": 0.0,
               "Font": "Default",
               "FontColor": {
-                "r": 0.227450982,
-                "g": 0.141176477,
-                "b": 0.07058824,
+                "r": 0.96,
+                "g": 0.9,
+                "b": 0.78,
                 "a": 1.0
               },
               "FontSize": 22.0,
@@ -5178,7 +5329,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 6,
+          "displayOrder": 4,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -5204,20 +5355,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 200.0,
-                "y": 342.0
+                "x": 168.384888,
+                "y": 191.333328
               },
               "OffsetMin": {
-                "x": 44.0,
-                "y": 278.0
+                "x": 75.7732,
+                "y": 158.666672
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 156.0,
-                "y": 64.0
+                "x": 92.61168,
+                "y": 32.6666641
               },
               "UIMode": 1,
               "UIScale": {
@@ -5227,8 +5378,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 122.0,
-                "y": 310.0
+                "x": 122.079041,
+                "y": 175.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -5236,8 +5387,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 122.0,
-                "y": 310.0,
+                "x": 122.079041,
+                "y": 175.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -5258,10 +5409,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "2ce5f9a29bd44ccbbd2862e41c06d412"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "e1dc58abf1604665914e3342eba0ed06"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -5274,7 +5425,7 @@
               "OrderInLayer": 0,
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 1,
+              "PreserveSprite": 0,
               "SortingLayer": "UI",
               "StartFrameIndex": 0,
               "Color": {
@@ -5372,9 +5523,9 @@
               "FaceDilate": 0.0,
               "Font": "Default",
               "FontColor": {
-                "r": 0.227450982,
-                "g": 0.141176477,
-                "b": 0.07058824,
+                "r": 0.96,
+                "g": 0.9,
+                "b": 0.78,
                 "a": 1.0
               },
               "FontSize": 18.0,
@@ -5427,7 +5578,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 7,
+          "displayOrder": 5,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -5453,20 +5604,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 200.0,
-                "y": 169.0
+                "x": 168.384872,
+                "y": 80.1111145
               },
               "OffsetMin": {
-                "x": -200.0,
-                "y": 141.0
+                "x": -168.384872,
+                "y": 58.3333359
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 400.0,
-                "y": 28.0
+                "x": 336.769745,
+                "y": 21.7777786
               },
               "UIMode": 1,
               "UIScale": {
@@ -5477,7 +5628,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": 155.0
+                "y": 69.22222
               },
               "Rotation": {
                 "x": 0.0,
@@ -5486,7 +5637,7 @@
               },
               "Position": {
                 "x": 0.0,
-                "y": 155.0,
+                "y": 69.22222,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -5551,10 +5702,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -5622,7 +5773,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 8,
+          "displayOrder": 6,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -5648,20 +5799,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 100.0,
-                "y": 126.0
+                "x": -81.6666641,
+                "y": 44.3333321
               },
               "OffsetMin": {
-                "x": -100.0,
-                "y": 98.0
+                "x": -140.601364,
+                "y": 22.5555534
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 200.0,
-                "y": 28.0
+                "x": 58.9347076,
+                "y": 21.7777786
               },
               "UIMode": 1,
               "UIScale": {
@@ -5671,8 +5822,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
-                "y": 112.0
+                "x": -111.134018,
+                "y": 33.4444427
               },
               "Rotation": {
                 "x": 0.0,
@@ -5680,8 +5831,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 0.0,
-                "y": 112.0,
+                "x": -111.134018,
+                "y": 33.4444427,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -5713,7 +5864,7 @@
               },
               "FontSize": 20.0,
               "FontStyle": 0,
-              "HorizontalAlignment": 2,
+              "HorizontalAlignment": 1,
               "IgnoreMapLayerCheck": false,
               "MaxSize": 40.0,
               "MinSize": 10.0,
@@ -5746,10 +5897,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -5817,7 +5968,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 9,
+          "displayOrder": 7,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -5843,20 +5994,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -8.0,
-                "y": 87.0
+                "x": -18.522337,
+                "y": 50.5555534
               },
               "OffsetMin": {
-                "x": -148.0,
-                "y": 23.0
+                "x": -95.97938,
+                "y": 16.3333321
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 140.0,
-                "y": 64.0
+                "x": 77.45704,
+                "y": 34.22222
               },
               "UIMode": 1,
               "UIScale": {
@@ -5866,8 +6017,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -78.0,
-                "y": 55.0
+                "x": -57.25086,
+                "y": 33.4444427
               },
               "Rotation": {
                 "x": 0.0,
@@ -5875,8 +6026,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -78.0,
-                "y": 55.0,
+                "x": -57.25086,
+                "y": 33.4444427,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -5897,10 +6048,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "e1dc58abf1604665914e3342eba0ed06"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -5950,7 +6101,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -6011,9 +6162,9 @@
               "FaceDilate": 0.0,
               "Font": "Default",
               "FontColor": {
-                "r": 0.227450982,
-                "g": 0.141176477,
-                "b": 0.07058824,
+                "r": 0.96,
+                "g": 0.9,
+                "b": 0.78,
                 "a": 1.0
               },
               "FontSize": 20.0,
@@ -6066,7 +6217,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 10,
+          "displayOrder": 8,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -6092,20 +6243,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 148.0,
-                "y": 87.0
+                "x": 67.35395,
+                "y": 50.5555534
               },
               "OffsetMin": {
-                "x": 8.0,
-                "y": 23.0
+                "x": -10.1030922,
+                "y": 16.3333321
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 140.0,
-                "y": 64.0
+                "x": 77.45704,
+                "y": 34.22222
               },
               "UIMode": 1,
               "UIScale": {
@@ -6115,8 +6266,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 78.0,
-                "y": 55.0
+                "x": 28.62543,
+                "y": 33.4444427
               },
               "Rotation": {
                 "x": 0.0,
@@ -6124,8 +6275,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 78.0,
-                "y": 55.0,
+                "x": 28.62543,
+                "y": 33.4444427,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -6146,10 +6297,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "e1dc58abf1604665914e3342eba0ed06"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -6199,7 +6350,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -6260,9 +6411,9 @@
               "FaceDilate": 0.0,
               "Font": "Default",
               "FontColor": {
-                "r": 0.227450982,
-                "g": 0.141176477,
-                "b": 0.07058824,
+                "r": 0.96,
+                "g": 0.9,
+                "b": 0.78,
                 "a": 1.0
               },
               "FontSize": 20.0,
@@ -6305,120 +6456,6 @@
         }
       },
       {
-        "id": "28a194da-0dcb-4eb3-898c-7c52ca18915f",
-        "path": "/ui/LoginScreen/CharacterCreate/Preview",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.AvatarGUIRendererComponent,MOD.Core.CanvasGroupComponent",
-        "jsonString": {
-          "name": "Preview",
-          "path": "/ui/LoginScreen/CharacterCreate/Preview",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 3,
-          "pathConstraints": "////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UIEmpty",
-            "sub_entity_id": null,
-            "root_entity_id": null,
-            "replaced_model_id": null
-          },
-          "modelId": "uiempty",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "ActivePlatform": 255,
-              "AlignmentOption": 0,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 130.0,
-                "y": -60.0
-              },
-              "OffsetMin": {
-                "x": -130.0,
-                "y": -440.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 260.0,
-                "y": 380.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.08,
-                "y": 1.08,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 20.0,
-                "y": -130.0
-              },
-              "Rotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0
-              },
-              "Position": {
-                "x": 20.0,
-                "y": -130.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "ZRotation": 0.0,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.AvatarGUIRendererComponent",
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "FlipX": false,
-              "FlipY": false,
-              "MaterialId": "",
-              "PlayRate": 1.0,
-              "PreserveAvatar": 1,
-              "RaycastTarget": false,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.CanvasGroupComponent",
-              "BlocksRaycasts": false,
-              "GroupAlpha": 1.0,
-              "Interactable": true,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
         "id": "3ae89f3d-6a66-4641-8767-6ad41d8ae5c9",
         "path": "/ui/LoginScreen/CharacterCreate/Panel/HairLabel",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.TextGUIRendererComponent,MOD.Core.SpriteGUIRendererComponent",
@@ -6429,7 +6466,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 25,
+          "displayOrder": 9,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -6455,20 +6492,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": 12.0
+                "x": -81.6666641,
+                "y": 9.333333
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -24.0
+                "x": -140.601364,
+                "y": -18.666666
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -6478,8 +6515,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -6.0
+                "x": -111.134018,
+                "y": -4.666667
               },
               "Rotation": {
                 "x": 0.0,
@@ -6487,8 +6524,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -6.0,
+                "x": -111.134018,
+                "y": -4.666667,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -6553,10 +6590,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -6624,7 +6661,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 26,
+          "displayOrder": 10,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -6650,20 +6687,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": 18.0
+                "x": -59.7731934,
+                "y": 11.333333
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -30.0
+                "x": -91.77319,
+                "y": -20.666666
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -6673,8 +6710,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -6.0
+                "x": -75.77319,
+                "y": -4.666667
               },
               "Rotation": {
                 "x": 0.0,
@@ -6682,8 +6719,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -6.0,
+                "x": -75.77319,
+                "y": -4.666667,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -6704,10 +6741,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -6757,7 +6794,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -6847,7 +6884,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -6873,7 +6910,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 27,
+          "displayOrder": 11,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -6899,20 +6936,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": 18.0
+                "x": 142.288651,
+                "y": 11.333333
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -30.0
+                "x": 110.288658,
+                "y": -20.666666
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -6922,8 +6959,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -6.0
+                "x": 126.288658,
+                "y": -4.666667
               },
               "Rotation": {
                 "x": 0.0,
@@ -6931,8 +6968,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -6.0,
+                "x": 126.288658,
+                "y": -4.666667,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -6953,10 +6990,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -7006,7 +7043,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -7096,7 +7133,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -7122,7 +7159,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 28,
+          "displayOrder": 12,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -7148,20 +7185,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": 14.0
+                "x": 101.030922,
+                "y": 10.8888893
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -26.0
+                "x": -50.51546,
+                "y": -20.2222233
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -7171,8 +7208,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -6.0
+                "x": 25.25773,
+                "y": -4.666667
               },
               "Rotation": {
                 "x": 0.0,
@@ -7180,8 +7217,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -6.0,
+                "x": 25.25773,
+                "y": -4.666667,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -7246,10 +7283,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -7317,7 +7354,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 29,
+          "displayOrder": 13,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -7343,20 +7380,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -56.0
+                "x": -81.6666641,
+                "y": -28.7777786
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -92.0
+                "x": -140.601364,
+                "y": -56.77778
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -7366,8 +7403,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -55.0
+                "x": -111.134018,
+                "y": -42.77778
               },
               "Rotation": {
                 "x": 0.0,
@@ -7375,8 +7412,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -55.0,
+                "x": -111.134018,
+                "y": -42.77778,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -7441,10 +7478,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -7512,7 +7549,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 30,
+          "displayOrder": 14,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -7538,20 +7575,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -50.0
+                "x": -59.7731934,
+                "y": -26.7777786
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -98.0
+                "x": -91.77319,
+                "y": -58.77778
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -7561,8 +7598,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -55.0
+                "x": -75.77319,
+                "y": -42.77778
               },
               "Rotation": {
                 "x": 0.0,
@@ -7570,8 +7607,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -55.0,
+                "x": -75.77319,
+                "y": -42.77778,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -7592,10 +7629,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -7645,7 +7682,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -7735,7 +7772,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -7761,7 +7798,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 31,
+          "displayOrder": 15,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -7787,20 +7824,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -50.0
+                "x": 142.288651,
+                "y": -26.7777786
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -98.0
+                "x": 110.288658,
+                "y": -58.77778
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -7810,8 +7847,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -55.0
+                "x": 126.288658,
+                "y": -42.77778
               },
               "Rotation": {
                 "x": 0.0,
@@ -7819,8 +7856,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -55.0,
+                "x": 126.288658,
+                "y": -42.77778,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -7841,10 +7878,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -7894,7 +7931,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -7984,7 +8021,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -8010,7 +8047,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 32,
+          "displayOrder": 16,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -8036,20 +8073,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 50.0,
-                "y": -54.0
+                "x": 42.09622,
+                "y": -27.2222233
               },
               "OffsetMin": {
-                "x": 10.0,
-                "y": -94.0
+                "x": 8.419244,
+                "y": -58.3333359
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 40.0,
-                "y": 40.0
+                "x": 33.6769753,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -8059,8 +8096,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -55.0
+                "x": 25.25773,
+                "y": -42.77778
               },
               "Rotation": {
                 "x": 0.0,
@@ -8068,8 +8105,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -55.0,
+                "x": 25.25773,
+                "y": -42.77778,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -8090,10 +8127,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": "a48fb38b70fc45fa822ff1283c38fefd"
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -8161,7 +8198,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 33,
+          "displayOrder": 17,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -8187,20 +8224,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -124.0
+                "x": -81.6666641,
+                "y": -105.0
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -160.0
+                "x": -140.601364,
+                "y": -133.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -8210,8 +8247,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -153.0
+                "x": -111.134018,
+                "y": -119.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -8219,8 +8256,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -153.0,
+                "x": -111.134018,
+                "y": -119.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -8285,10 +8322,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -8356,7 +8393,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 34,
+          "displayOrder": 18,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -8382,20 +8419,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -118.0
+                "x": -59.7731934,
+                "y": -103.0
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -166.0
+                "x": -91.77319,
+                "y": -135.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -8405,8 +8442,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -153.0
+                "x": -75.77319,
+                "y": -119.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -8414,8 +8451,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -153.0,
+                "x": -75.77319,
+                "y": -119.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -8436,10 +8473,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -8489,7 +8526,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -8579,7 +8616,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -8605,7 +8642,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 35,
+          "displayOrder": 19,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -8631,20 +8668,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -118.0
+                "x": 142.288651,
+                "y": -103.0
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -166.0
+                "x": 110.288658,
+                "y": -135.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -8654,8 +8691,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -153.0
+                "x": 126.288658,
+                "y": -119.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -8663,8 +8700,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -153.0,
+                "x": 126.288658,
+                "y": -119.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -8685,10 +8722,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -8738,7 +8775,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -8828,7 +8865,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -8854,7 +8891,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 36,
+          "displayOrder": 20,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -8880,20 +8917,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -122.0
+                "x": 101.030922,
+                "y": -103.444443
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -162.0
+                "x": -50.51546,
+                "y": -134.555557
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -8903,8 +8940,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -153.0
+                "x": 25.25773,
+                "y": -119.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -8912,8 +8949,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -153.0,
+                "x": 25.25773,
+                "y": -119.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -8978,10 +9015,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -9049,7 +9086,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 37,
+          "displayOrder": 21,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -9075,20 +9112,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -192.0
+                "x": -81.6666641,
+                "y": -143.111115
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -228.0
+                "x": -140.601364,
+                "y": -171.111115
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -9098,8 +9135,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -202.0
+                "x": -111.134018,
+                "y": -157.111115
               },
               "Rotation": {
                 "x": 0.0,
@@ -9107,8 +9144,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -202.0,
+                "x": -111.134018,
+                "y": -157.111115,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -9173,10 +9210,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -9244,7 +9281,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 38,
+          "displayOrder": 22,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -9270,20 +9307,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -186.0
+                "x": -59.7731934,
+                "y": -141.111115
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -234.0
+                "x": -91.77319,
+                "y": -173.111115
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -9293,8 +9330,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -202.0
+                "x": -75.77319,
+                "y": -157.111115
               },
               "Rotation": {
                 "x": 0.0,
@@ -9302,8 +9339,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -202.0,
+                "x": -75.77319,
+                "y": -157.111115,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -9324,10 +9361,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -9377,7 +9414,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -9467,7 +9504,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -9493,7 +9530,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 39,
+          "displayOrder": 23,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -9519,20 +9556,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -186.0
+                "x": 142.288651,
+                "y": -141.111115
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -234.0
+                "x": 110.288658,
+                "y": -173.111115
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -9542,8 +9579,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -202.0
+                "x": 126.288658,
+                "y": -157.111115
               },
               "Rotation": {
                 "x": 0.0,
@@ -9551,8 +9588,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -202.0,
+                "x": 126.288658,
+                "y": -157.111115,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -9573,10 +9610,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -9626,7 +9663,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -9716,7 +9753,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -9742,7 +9779,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 40,
+          "displayOrder": 24,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -9768,20 +9805,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -190.0
+                "x": 101.030922,
+                "y": -141.555557
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -230.0
+                "x": -50.51546,
+                "y": -172.666672
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -9791,8 +9828,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -202.0
+                "x": 25.25773,
+                "y": -157.111115
               },
               "Rotation": {
                 "x": 0.0,
@@ -9800,8 +9837,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -202.0,
+                "x": 25.25773,
+                "y": -157.111115,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -9866,10 +9903,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -9937,7 +9974,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 41,
+          "displayOrder": 25,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -9963,20 +10000,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -260.0
+                "x": -81.6666641,
+                "y": -181.222229
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -296.0
+                "x": -140.601364,
+                "y": -209.222229
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -9986,8 +10023,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -251.0
+                "x": -111.134018,
+                "y": -195.222229
               },
               "Rotation": {
                 "x": 0.0,
@@ -9995,8 +10032,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -251.0,
+                "x": -111.134018,
+                "y": -195.222229,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -10061,10 +10098,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -10132,7 +10169,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 42,
+          "displayOrder": 26,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -10158,20 +10195,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -254.0
+                "x": -59.7731934,
+                "y": -179.222229
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -302.0
+                "x": -91.77319,
+                "y": -211.222229
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -10181,8 +10218,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -251.0
+                "x": -75.77319,
+                "y": -195.222229
               },
               "Rotation": {
                 "x": 0.0,
@@ -10190,8 +10227,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -251.0,
+                "x": -75.77319,
+                "y": -195.222229,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -10212,10 +10249,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -10265,7 +10302,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -10355,7 +10392,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -10381,7 +10418,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 43,
+          "displayOrder": 27,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -10407,20 +10444,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -254.0
+                "x": 142.288651,
+                "y": -179.222229
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -302.0
+                "x": 110.288658,
+                "y": -211.222229
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -10430,8 +10467,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -251.0
+                "x": 126.288658,
+                "y": -195.222229
               },
               "Rotation": {
                 "x": 0.0,
@@ -10439,8 +10476,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -251.0,
+                "x": 126.288658,
+                "y": -195.222229,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -10461,10 +10498,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -10514,7 +10551,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -10604,7 +10641,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -10630,7 +10667,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 44,
+          "displayOrder": 28,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -10656,20 +10693,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -258.0
+                "x": 101.030922,
+                "y": -179.666672
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -298.0
+                "x": -50.51546,
+                "y": -210.777786
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -10679,8 +10716,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -251.0
+                "x": 25.25773,
+                "y": -195.222229
               },
               "Rotation": {
                 "x": 0.0,
@@ -10688,8 +10725,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -251.0,
+                "x": 25.25773,
+                "y": -195.222229,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -10754,10 +10791,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -10825,7 +10862,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 45,
+          "displayOrder": 29,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -10851,20 +10888,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -86.0
+                "x": -81.6666641,
+                "y": -66.8888855
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -122.0
+                "x": -140.601364,
+                "y": -94.8888855
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -10874,8 +10911,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -104.0
+                "x": -111.134018,
+                "y": -80.8888855
               },
               "Rotation": {
                 "x": 0.0,
@@ -10883,8 +10920,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -104.0,
+                "x": -111.134018,
+                "y": -80.8888855,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -10949,10 +10986,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -11020,7 +11057,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 46,
+          "displayOrder": 30,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -11046,20 +11083,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -80.0
+                "x": -59.7731934,
+                "y": -64.8888855
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -128.0
+                "x": -91.77319,
+                "y": -96.8888855
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -11069,8 +11106,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -104.0
+                "x": -75.77319,
+                "y": -80.8888855
               },
               "Rotation": {
                 "x": 0.0,
@@ -11078,8 +11115,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -104.0,
+                "x": -75.77319,
+                "y": -80.8888855,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -11100,10 +11137,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -11153,7 +11190,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -11243,7 +11280,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -11269,7 +11306,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 47,
+          "displayOrder": 31,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -11295,20 +11332,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -80.0
+                "x": 142.288651,
+                "y": -64.8888855
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -128.0
+                "x": 110.288658,
+                "y": -96.8888855
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -11318,8 +11355,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -104.0
+                "x": 126.288658,
+                "y": -80.8888855
               },
               "Rotation": {
                 "x": 0.0,
@@ -11327,8 +11364,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -104.0,
+                "x": 126.288658,
+                "y": -80.8888855,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -11349,10 +11386,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -11402,7 +11439,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -11492,7 +11529,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -11518,7 +11555,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 48,
+          "displayOrder": 32,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -11544,20 +11581,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -84.0
+                "x": 101.030922,
+                "y": -65.33333
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -124.0
+                "x": -50.51546,
+                "y": -96.44444
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -11567,8 +11604,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -104.0
+                "x": 25.25773,
+                "y": -80.8888855
               },
               "Rotation": {
                 "x": 0.0,
@@ -11576,8 +11613,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -104.0,
+                "x": 25.25773,
+                "y": -80.8888855,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -11642,10 +11679,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -11713,7 +11750,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 49,
+          "displayOrder": 33,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -11739,20 +11776,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -143.0,
-                "y": -282.0
+                "x": -81.6666641,
+                "y": -219.333328
               },
               "OffsetMin": {
-                "x": -213.0,
-                "y": -318.0
+                "x": -140.601364,
+                "y": -247.333328
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 70.0,
-                "y": 36.0
+                "x": 58.9347076,
+                "y": 28.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -11762,8 +11799,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -178.0,
-                "y": -300.0
+                "x": -111.134018,
+                "y": -233.333328
               },
               "Rotation": {
                 "x": 0.0,
@@ -11771,8 +11808,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -178.0,
-                "y": -300.0,
+                "x": -111.134018,
+                "y": -233.333328,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -11837,10 +11874,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -11908,7 +11945,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 50,
+          "displayOrder": 34,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -11934,20 +11971,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -84.0,
-                "y": -276.0
+                "x": -59.7731934,
+                "y": -217.333328
               },
               "OffsetMin": {
-                "x": -132.0,
-                "y": -324.0
+                "x": -91.77319,
+                "y": -249.333328
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -11957,8 +11994,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -108.0,
-                "y": -300.0
+                "x": -75.77319,
+                "y": -233.333328
               },
               "Rotation": {
                 "x": 0.0,
@@ -11966,8 +12003,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -108.0,
-                "y": -300.0,
+                "x": -75.77319,
+                "y": -233.333328,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -11988,10 +12025,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "6cd7523b14144053a04d4256d8029030"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -12041,7 +12078,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -12131,7 +12168,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "◀",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -12157,7 +12194,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 51,
+          "displayOrder": 35,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -12183,20 +12220,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 192.0,
-                "y": -276.0
+                "x": 142.288651,
+                "y": -217.333328
               },
               "OffsetMin": {
-                "x": 144.0,
-                "y": -324.0
+                "x": 110.288658,
+                "y": -249.333328
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 48.0,
-                "y": 48.0
+                "x": 32.0,
+                "y": 32.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -12206,8 +12243,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 168.0,
-                "y": -300.0
+                "x": 126.288658,
+                "y": -233.333328
               },
               "Rotation": {
                 "x": 0.0,
@@ -12215,8 +12252,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 168.0,
-                "y": -300.0,
+                "x": 126.288658,
+                "y": -233.333328,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -12237,10 +12274,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "9bb8e4d004fb46bb9c1b528b3c1ebf9f"
-              },
               "IgnoreMapLayerCheck": false,
+              "ImageRUID": {
+                "DataId": "bb13829154c944b88fe5e371b7479607"
+              },
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -12290,7 +12327,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             },
             {
@@ -12380,7 +12417,7 @@
               },
               "SizeFit": false,
               "SortingLayer": "UI",
-              "Text": "▶",
+              "Text": "",
               "Underlay": false,
               "UseConstraintX": false,
               "UseConstraintY": false,
@@ -12406,7 +12443,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 52,
+          "displayOrder": 36,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -12432,20 +12469,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 120.0,
-                "y": -280.0
+                "x": 101.030922,
+                "y": -217.777771
               },
               "OffsetMin": {
-                "x": -60.0,
-                "y": -320.0
+                "x": -50.51546,
+                "y": -248.888885
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 180.0,
-                "y": 40.0
+                "x": 151.546387,
+                "y": 31.1111126
               },
               "UIMode": 1,
               "UIScale": {
@@ -12455,8 +12492,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 30.0,
-                "y": -300.0
+                "x": 25.25773,
+                "y": -233.333328
               },
               "Rotation": {
                 "x": 0.0,
@@ -12464,8 +12501,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 30.0,
-                "y": -300.0,
+                "x": 25.25773,
+                "y": -233.333328,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -12530,10 +12567,10 @@
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
+              "IgnoreMapLayerCheck": false,
               "ImageRUID": {
                 "DataId": ""
               },
-              "IgnoreMapLayerCheck": false,
               "LocalPosition": {
                 "x": 0.0,
                 "y": 0.0
@@ -12591,27 +12628,27 @@
         }
       },
       {
-        "id": "2ffd198c-d35a-4522-8c36-60e8b21d19a3",
-        "path": "/ui/LoginScreen/CharacterCreate/Aura",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "id": "28a194da-0dcb-4eb3-898c-7c52ca18915f",
+        "path": "/ui/LoginScreen/CharacterCreate/Preview",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.AvatarGUIRendererComponent,MOD.Core.CanvasGroupComponent",
         "jsonString": {
-          "name": "Aura",
-          "path": "/ui/LoginScreen/CharacterCreate/Aura",
+          "name": "Preview",
+          "path": "/ui/LoginScreen/CharacterCreate/Preview",
           "nameEditable": true,
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 1,
+          "displayOrder": 3,
           "pathConstraints": "////",
           "revision": 0,
           "origin": {
             "type": "Model",
-            "entry_id": "UISprite",
+            "entry_id": "UIEmpty",
             "sub_entity_id": null,
             "root_entity_id": null,
             "replaced_model_id": null
           },
-          "modelId": "uisprite",
+          "modelId": "uiempty",
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
@@ -12627,20 +12664,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 145.0,
-                "y": -294.0
+                "x": 150.0,
+                "y": 32.0
               },
               "OffsetMin": {
-                "x": -105.0,
-                "y": -342.0
+                "x": -110.0,
+                "y": -348.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 250.0,
-                "y": 48.0
+                "x": 260.0,
+                "y": 380.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -12651,7 +12688,7 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 20.0,
-                "y": -318.0
+                "y": -158.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -12660,7 +12697,7 @@
               },
               "Position": {
                 "x": 20.0,
-                "y": -318.0,
+                "y": -158.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -12678,63 +12715,26 @@
               "Enable": true
             },
             {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "57239d91c0864bde9818c5c7d05cc04e"
-              },
-              "IgnoreMapLayerCheck": false,
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "MaterialId": "",
-              "OrderInLayer": 0,
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "SortingLayer": "UI",
-              "StartFrameIndex": 0,
+              "@type": "MOD.Core.AvatarGUIRendererComponent",
               "Color": {
                 "r": 1.0,
                 "g": 1.0,
                 "b": 1.0,
                 "a": 1.0
               },
-              "DropShadow": false,
-              "DropShadowAngle": 120.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 3.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
               "FlipX": false,
               "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
+              "MaterialId": "",
+              "PlayRate": 1.0,
+              "PreserveAvatar": 1,
               "RaycastTarget": false,
-              "Type": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.CanvasGroupComponent",
+              "BlocksRaycasts": false,
+              "GroupAlpha": 1.0,
+              "Interactable": true,
               "Enable": true
             }
           ],

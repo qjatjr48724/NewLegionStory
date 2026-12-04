@@ -66,6 +66,8 @@ script LoginScreen extends Logic
 		self.loginView.Enable = true
 		local panelPos = self.createPanelTf.anchoredPosition
 		self._T.panelRest = Vector2(panelPos.x, panelPos.y)
+		self.createPanelTf.UIScale = Vector3(1, 1, 1)
+		log("[VRF] panel-size=" .. tostring(self.createPanelTf.RectSize.x * self.createPanelTf.UIScale.x) .. "x" .. tostring(self.createPanelTf.RectSize.y * self.createPanelTf.UIScale.y))
 		self.selectedSlot = 0
 		self.gender = 0
 		self.weaponIndex = 1
@@ -550,6 +552,7 @@ script LoginScreen extends Logic
 		self.loginView.Enable = false
 		self.characterList.Enable = false
 		self.characterCreate.Enable = true
+		self.createPanelTf.UIScale = Vector3(1, 1, 1)
 		local rest = self._T.panelRest
 		local startPos = Vector2(rest.x + 380, rest.y)
 		self.createPanelTf.anchoredPosition = startPos
