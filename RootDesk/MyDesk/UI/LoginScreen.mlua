@@ -52,6 +52,15 @@ script LoginScreen extends Logic
 	property CanvasGroupComponent createPanelFade = "9740761b-d166-4490-97a2-1503d049c919"
 	property ButtonComponent backButton = "80e11827-ebbd-4930-8a48-870ba6bae15e"
 	property ButtonComponent confirmButton = "d1b82754-0e69-4668-8822-6853e273aee1"
+	property Entity deletePhrase = "06dd38ac-c804-4638-9b4f-bdd68543ba91"
+	property TextGUIRendererComponent deletePhraseHint = "0d485c2f-67e4-4df5-8a56-a5efe4169708"
+	property TextGUIRendererInputComponent deletePhraseInput = "e02cbd5e-9a0e-4644-8f4e-3b4e6f2ff232"
+	property TextGUIRendererComponent deletePhraseStatus = "66cfb60e-b296-4c5a-b6b4-f99a06d5f29b"
+	property ButtonComponent deletePhraseConfirm = "2b017778-785b-47ce-a24c-f3aa41c75976"
+	property ButtonComponent deletePhraseCancel = "493b49c8-6056-4969-b8c8-bc5b378c3a02"
+	property Entity deleteWarn = "9fa0ae7b-60b8-4ac8-a2f7-55c741d6d0ea"
+	property ButtonComponent deleteWarnConfirm = "9b424091-fdeb-420d-9222-ac52dbe2c02f"
+	property ButtonComponent deleteWarnCancel = "167b5b5f-3ac4-4f29-9ae1-5bcc6b707022"
 	property string NameStorage = "NLSCharacterNames"
 	property string CharacterKey = "Characters"
 	property any panelMoveTween = nil
@@ -66,6 +75,8 @@ script LoginScreen extends Logic
 		log("[VRF] screen=login")
 		self.characterList.Enable = false
 		self.characterCreate.Enable = false
+		self.deletePhrase.Enable = false
+		self.deleteWarn.Enable = false
 		self.loginView.Enable = true
 		local panelPos = self.createPanelTf.anchoredPosition
 		self._T.panelRest = Vector2(panelPos.x, panelPos.y)
@@ -80,6 +91,10 @@ script LoginScreen extends Logic
 		self._T.roster = { { name = "" }, { name = "" }, { name = "" } }
 		self._T.createBusy = false
 		self._T.pendingSlot = 0
+		self._T.deleteBusy = false
+		self._T.deleteToken = 0
+		self._T.deleteSlot = 0
+		self._T.deleteName = ""
 		local aura = self.characterCreate:GetChildByName("Aura")
 		if aura ~= nil then
 			local auraTf = aura:GetComponent(UITransformComponent)
@@ -111,6 +126,22 @@ script LoginScreen extends Logic
 			self:DeleteSelected()
 		end)
 		table.insert(self._T.callbacks, { button = self.deleteButton, callback = deleteHandler })
+		local deletePhraseConfirmHandler = self.deletePhraseConfirm.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ConfirmDeletePhrase()
+		end)
+		table.insert(self._T.callbacks, { button = self.deletePhraseConfirm, callback = deletePhraseConfirmHandler })
+		local deletePhraseCancelHandler = self.deletePhraseCancel.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CancelDelete()
+		end)
+		table.insert(self._T.callbacks, { button = self.deletePhraseCancel, callback = deletePhraseCancelHandler })
+		local deleteWarnConfirmHandler = self.deleteWarnConfirm.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ConfirmDelete()
+		end)
+		table.insert(self._T.callbacks, { button = self.deleteWarnConfirm, callback = deleteWarnConfirmHandler })
+		local deleteWarnCancelHandler = self.deleteWarnCancel.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CancelDelete()
+		end)
+		table.insert(self._T.callbacks, { button = self.deleteWarnCancel, callback = deleteWarnCancelHandler })
 		local startHandler = self.startButton.Entity:ConnectEvent(ButtonClickEvent, function()
 			self:StartSelected()
 		end)
@@ -243,10 +274,9 @@ script LoginScreen extends Logic
 	end
 
 	@ExecSpace("ClientOnly")
-	method void RefreshStart()
-		local ready = self:StartReady()
-		self.startButton.Enable = ready
-		local sprite = self.startButton.Entity:GetComponent(SpriteGUIRendererComponent)
+	method void PaintReadyButton(ButtonComponent button, boolean ready)
+		button.Enable = ready
+		local sprite = button.Entity:GetComponent(SpriteGUIRendererComponent)
 		if sprite ~= nil then
 			if ready then
 				sprite.Color = Color(1, 1, 1, 1)
@@ -254,7 +284,7 @@ script LoginScreen extends Logic
 				sprite.Color = Color(0.45, 0.45, 0.45, 0.55)
 			end
 		end
-		local label = self.startButton.Entity:GetComponent(TextGUIRendererComponent)
+		local label = button.Entity:GetComponent(TextGUIRendererComponent)
 		if label ~= nil then
 			if ready then
 				label.FontColor = Color(0.227, 0.141, 0.071, 1)
@@ -262,10 +292,19 @@ script LoginScreen extends Logic
 				label.FontColor = Color(0.55, 0.55, 0.55, 0.7)
 			end
 		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshStart()
+		local ready = self:StartReady()
+		self:PaintReadyButton(self.startButton, ready)
+		self:PaintReadyButton(self.deleteButton, ready)
 		if ready then
 			log("[VRF] start-enabled=true slot=" .. tostring(self.selectedSlot))
+			log("[VRF] delete-enabled=true slot=" .. tostring(self.selectedSlot))
 		else
 			log("[VRF] start-enabled=false slot=" .. tostring(self.selectedSlot))
+			log("[VRF] delete-enabled=false slot=" .. tostring(self.selectedSlot))
 		end
 	end
 
@@ -585,15 +624,10 @@ script LoginScreen extends Logic
 	method integer ClassifyName(string text)
 		local i = 1
 		local count = 0
-		local kind = 0
 		local total = string.len(text)
 		while i <= total do
 			local b = string.byte(text, i)
-			if (b >= 65 and b <= 90) or (b >= 97 and b <= 122) then
-				if kind == 1 then
-					return 0
-				end
-				kind = 2
+			if (b >= 48 and b <= 57) or (b >= 65 and b <= 90) or (b >= 97 and b <= 122) then
 				count = count + 1
 				i = i + 1
 			elseif b >= 234 and b <= 237 and i + 2 <= total then
@@ -608,21 +642,15 @@ script LoginScreen extends Logic
 				if b == 237 and (b2 > 158 or (b2 == 158 and b3 > 163)) then
 					return 0
 				end
-				if kind == 2 then
-					return 0
-				end
-				kind = 1
 				count = count + 1
 				i = i + 3
 			else
+				-- ㄱㄴㄷ이나 ㅏㅓㅣ처럼 자음만, 모음만 있는 한글은 완성된 글자가 아니라서 거절한다.
 				return 0
 			end
 		end
-		if kind == 1 and count >= 2 and count <= 8 then
+		if count >= 2 and count <= 16 then
 			return 1
-		end
-		if kind == 2 and count >= 4 and count <= 16 then
-			return 2
 		end
 		return 0
 	end
@@ -633,17 +661,20 @@ script LoginScreen extends Logic
 		if name == nil then
 			name = ""
 		end
+		if name == "" then
+			self.nameStatus.Text = "캐릭터 이름을 입력하세요."
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] name-check=empty")
+			return
+		end
 		local kind = self:ClassifyName(name)
 		if kind == 0 then
-			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.Text = "완성된 한글, 영문, 숫자 2~16자"
 			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
 			log("[VRF] name-check=bad")
 			return
 		end
-		local key = name
-		if kind == 2 then
-			key = string.lower(name)
-		end
+		local key = self:NameKey(name)
 		if self._T.takenNames[key] ~= nil then
 			self.nameStatus.Text = "이미 있는 이름입니다"
 			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
@@ -654,10 +685,7 @@ script LoginScreen extends Logic
 	end
 
 	method string NameKey(string name)
-		if self:ClassifyName(name) == 2 then
-			return string.lower(name)
-		end
-		return name
+		return string.lower(name)
 	end
 
 	method table EmptyRow()
@@ -870,6 +898,79 @@ script LoginScreen extends Logic
 		self:ApplyCreateResult("ok", freeSlot, saved, senderUserId)
 	end
 
+	@ExecSpace("Server")
+	method void RequestDelete(integer slot, integer token)
+		local profile = self:ProfileOf(senderUserId)
+		if profile == "" or slot < 1 or slot > 3 then
+			self:ApplyDeleteResult("error", slot, "", token, senderUserId)
+			return
+		end
+		local payload = self:LoadRoster(profile)
+		if self._T.loadFailed then
+			self:ApplyDeleteResult("error", slot, "", token, senderUserId)
+			return
+		end
+		local row = self:RowAt(payload, slot)
+		if row.name == "" then
+			self:ApplyDeleteResult("empty", slot, "", token, senderUserId)
+			return
+		end
+		local users = _DataStorageService:GetUserDataStorage(profile)
+		local readCode, previousRaw = users:GetAndWait(self.CharacterKey)
+		local flat = {}
+		local anyLeft = false
+		for index = 1, 3 do
+			if index ~= slot then
+				local existing = self:RowAt(payload, index)
+				if existing.name ~= "" then
+					flat[tostring(index)] = self:PackRow(existing)
+					anyLeft = true
+				end
+			end
+		end
+		local saveCode = 0
+		if anyLeft then
+			saveCode = users:SetAndWait(self.CharacterKey, _UtilLogic:TableToString(flat))
+		else
+			saveCode = users:DeleteAndWait(self.CharacterKey)
+			if saveCode == 1000002 then
+				saveCode = 0
+			end
+		end
+		if saveCode ~= 0 then
+			log("[VRF] save-roster code=" .. tostring(saveCode))
+			self:ApplyDeleteResult("error", slot, row.name, token, senderUserId)
+			return
+		end
+		local names = _DataStorageService:GetGlobalDataStorage(self.NameStorage)
+		local key = self:NameKey(row.name)
+		local nameCode, owner = names:GetAndWait(key)
+		local dropCode = 0
+		if nameCode == 0 and owner == profile then
+			dropCode = names:DeleteAndWait(key)
+			if dropCode == 1000002 then
+				dropCode = 0
+			end
+		elseif nameCode == 0 and owner ~= nil and owner ~= "" then
+			log("[VRF] delete-name owner-mismatch")
+		elseif nameCode ~= 0 and nameCode ~= 1000002 then
+			dropCode = nameCode
+		end
+		if dropCode ~= 0 then
+			log("[VRF] delete-name code=" .. tostring(dropCode))
+			if readCode == 0 and previousRaw ~= nil and previousRaw ~= "" then
+				users:SetAndWait(self.CharacterKey, previousRaw)
+			else
+				users:DeleteAndWait(self.CharacterKey)
+			end
+			self:ApplyDeleteResult("error", slot, row.name, token, senderUserId)
+			return
+		end
+		log("[VRF] delete-name code=0")
+		log("[VRF] save-roster code=0 slot=" .. tostring(slot))
+		self:ApplyDeleteResult("ok", slot, row.name, token, senderUserId)
+	end
+
 	@ExecSpace("Client")
 	method void ApplyRoster(table first, table second, table third)
 		self._T.roster = { first, second, third }
@@ -921,7 +1022,7 @@ script LoginScreen extends Logic
 			return
 		end
 		if result == "invalid" then
-			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.Text = "완성된 한글, 영문, 숫자 2~16자"
 			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
 			log("[VRF] create nickname=" .. shown .. " invalid")
 			return
@@ -945,11 +1046,7 @@ script LoginScreen extends Logic
 			if self:SlotFilled(index) then
 				count = count + 1
 				local record = self._T.roster[index]
-				local key = record.name
-				if self:ClassifyName(record.name) == 2 then
-					key = string.lower(record.name)
-				end
-				self._T.takenNames[key] = true
+				self._T.takenNames[self:NameKey(record.name)] = true
 			end
 		end
 		log("[VRF] roster n=" .. tostring(count))
@@ -965,7 +1062,7 @@ script LoginScreen extends Logic
 			name = ""
 		end
 		if self:ClassifyName(name) == 0 then
-			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.Text = "완성된 한글, 영문, 숫자 2~16자"
 			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
 			log("[VRF] create nickname=" .. name .. " invalid")
 			return
@@ -998,6 +1095,7 @@ script LoginScreen extends Logic
 	@ExecSpace("ClientOnly")
 	method void CreateCharacter()
 		-- Shows the character being made, then slides the nickname panel in from the right.
+		self:CloseDeletePopups()
 		self:StopCreateMotion()
 		local motion = self._T.createMotion
 		self.loginView.Enable = false
@@ -1060,8 +1158,83 @@ script LoginScreen extends Logic
 	end
 
 	@ExecSpace("ClientOnly")
+	method void CloseDeletePopups()
+		self._T.deleteToken = self._T.deleteToken + 1
+		self._T.deleteBusy = false
+		self.deletePhrase.Enable = false
+		self.deleteWarn.Enable = false
+	end
+
+	@ExecSpace("ClientOnly")
 	method void DeleteSelected()
-		log("[VRF] delete slot=" .. tostring(self.selectedSlot))
+		if self:StartReady() == false then
+			log("[VRF] delete blocked slot=" .. tostring(self.selectedSlot))
+			return
+		end
+		local record = self._T.roster[self.selectedSlot]
+		self._T.deleteSlot = self.selectedSlot
+		self._T.deleteName = record.name
+		self._T.deleteBusy = false
+		self.deletePhraseInput.Text = ""
+		self.deletePhraseStatus.Text = ""
+		self.deletePhraseHint.Text = record.name .. "/삭제한다"
+		self.deleteWarn.Enable = false
+		self.deletePhrase.Enable = true
+		log("[VRF] delete-open slot=" .. tostring(self.selectedSlot) .. " nickname=" .. record.name)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfirmDeletePhrase()
+		local expected = self._T.deleteName .. "/삭제한다"
+		if self.deletePhraseInput.Text ~= expected then
+			self.deletePhraseStatus.Text = "문구가 맞지 않습니다"
+			self.deletePhraseStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] delete-phrase mismatch")
+			return
+		end
+		self.deletePhrase.Enable = false
+		self.deleteWarn.Enable = true
+		log("[VRF] delete-warn nickname=" .. self._T.deleteName)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfirmDelete()
+		if self._T.deleteBusy == true then
+			return
+		end
+		self._T.deleteBusy = true
+		self._T.deleteToken = self._T.deleteToken + 1
+		local token = self._T.deleteToken
+		log("[VRF] delete-confirm slot=" .. tostring(self._T.deleteSlot))
+		self:RequestDelete(self._T.deleteSlot, token)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void CancelDelete()
+		self:CloseDeletePopups()
+		log("[VRF] delete-cancel")
+	end
+
+	@ExecSpace("Client")
+	method void ApplyDeleteResult(string result, integer slot, string name, integer token)
+		self._T.deleteBusy = false
+		if result == "ok" and slot >= 1 and slot <= 3 then
+			self._T.roster[slot] = self:EmptyRow()
+			self:RememberRoster()
+			self.deletePhrase.Enable = false
+			self.deleteWarn.Enable = false
+			self:RefreshSlots()
+			log("[VRF] delete nickname=" .. name .. " ok")
+			return
+		end
+		log("[VRF] delete nickname=" .. name .. " " .. result)
+		if self._T.deleteToken ~= token then
+			return
+		end
+		self.deleteWarn.Enable = false
+		self.deletePhrase.Enable = true
+		self.deletePhraseStatus.Text = "삭제하지 못했습니다"
+		self.deletePhraseStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
 	end
 
 	@ExecSpace("ClientOnly")
