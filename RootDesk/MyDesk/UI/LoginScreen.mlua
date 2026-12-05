@@ -51,6 +51,9 @@ script LoginScreen extends Logic
 	property UITransformComponent createPanelTf = "9740761b-d166-4490-97a2-1503d049c919"
 	property CanvasGroupComponent createPanelFade = "9740761b-d166-4490-97a2-1503d049c919"
 	property ButtonComponent backButton = "80e11827-ebbd-4930-8a48-870ba6bae15e"
+	property ButtonComponent confirmButton = "d1b82754-0e69-4668-8822-6853e273aee1"
+	property string NameStorage = "NLSCharacterNames"
+	property string CharacterKey = "Characters"
 	property any panelMoveTween = nil
 	property any panelFadeTween = nil
 	property any figureTween = nil
@@ -74,6 +77,14 @@ script LoginScreen extends Logic
 		self:ApplyGenderDefaults()
 		self._T.callbacks = {}
 		self._T.takenNames = {}
+		self._T.roster = { { name = "" }, { name = "" }, { name = "" } }
+		self._T.createBusy = false
+		self._T.pendingSlot = 0
+		local aura = self.characterCreate:GetChildByName("Aura")
+		if aura ~= nil then
+			local auraTf = aura:GetComponent(UITransformComponent)
+			log("[VRF] aura-pos=" .. tostring(auraTf.anchoredPosition.x) .. "," .. tostring(auraTf.anchoredPosition.y))
+		end
 		self:BuildLooks()
 		self:UpdateCreateControls()
 		local openHandler = self.loginButton.Entity:ConnectEvent(ButtonClickEvent, function()
@@ -108,6 +119,10 @@ script LoginScreen extends Logic
 			self:CloseCharacterCreate()
 		end)
 		table.insert(self._T.callbacks, { button = self.backButton, callback = backHandler })
+		local confirmHandler = self.confirmButton.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:ConfirmCreate()
+		end)
+		table.insert(self._T.callbacks, { button = self.confirmButton, callback = confirmHandler })
 		local checkHandler = self.checkButton.Entity:ConnectEvent(ButtonClickEvent, function()
 			self:CheckName()
 		end)
@@ -177,6 +192,7 @@ script LoginScreen extends Logic
 		end)
 		table.insert(self._T.callbacks, { button = self.weaponNext, callback = weaponNextHandler })
 		self:RefreshSlots()
+		self:RequestRoster()
 	end
 
 	@ExecSpace("ClientOnly")
@@ -203,22 +219,139 @@ script LoginScreen extends Logic
 		self:SetSlotLook(self.slot1, 1)
 		self:SetSlotLook(self.slot2, 2)
 		self:SetSlotLook(self.slot3, 3)
+		self:RefreshStart()
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean SlotFilled(integer index)
+		if self._T.roster == nil then
+			return false
+		end
+		local record = self._T.roster[index]
+		if record == nil or record.name == nil or record.name == "" then
+			return false
+		end
+		return true
+	end
+
+	@ExecSpace("ClientOnly")
+	method boolean StartReady()
+		if self.selectedSlot < 1 or self.selectedSlot > 3 then
+			return false
+		end
+		return self:SlotFilled(self.selectedSlot)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshStart()
+		local ready = self:StartReady()
+		self.startButton.Enable = ready
+		local sprite = self.startButton.Entity:GetComponent(SpriteGUIRendererComponent)
+		if sprite ~= nil then
+			if ready then
+				sprite.Color = Color(1, 1, 1, 1)
+			else
+				sprite.Color = Color(0.45, 0.45, 0.45, 0.55)
+			end
+		end
+		local label = self.startButton.Entity:GetComponent(TextGUIRendererComponent)
+		if label ~= nil then
+			if ready then
+				label.FontColor = Color(0.227, 0.141, 0.071, 1)
+			else
+				label.FontColor = Color(0.55, 0.55, 0.55, 0.7)
+			end
+		end
+		if ready then
+			log("[VRF] start-enabled=true slot=" .. tostring(self.selectedSlot))
+		else
+			log("[VRF] start-enabled=false slot=" .. tostring(self.selectedSlot))
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void EquipPortrait(Entity portrait, table record)
+		local costume = portrait:GetComponent(CostumeManagerComponent)
+		if costume == nil then
+			costume = portrait:AddComponent(CostumeManagerComponent)
+			costume.UseCustomEquipOnly = true
+			costume.CustomBodyEquip = "3cf4cb29ae344577b9eed37e531688a4"
+		end
+		local hairs = self._T.maleHairs
+		local tops = self._T.maleTops
+		local bottoms = self._T.maleBottoms
+		local faces = self._T.maleFaces
+		if record.gender == 1 then
+			hairs = self._T.femaleHairs
+			tops = self._T.femaleTops
+			bottoms = self._T.femaleBottoms
+			faces = self._T.femaleFaces
+		end
+		local hair = hairs[record.hair]
+		local top = tops[record.top]
+		local bottom = bottoms[record.bottom]
+		local shoe = self._T.shoes[record.shoe]
+		local face = faces[record.face]
+		local weapon = self._T.weapons[record.weapon]
+		if hair == nil or top == nil or bottom == nil or shoe == nil or face == nil or weapon == nil then
+			return
+		end
+		costume.CustomHairEquip = hair.ruids[record.color]
+		costume.CustomCoatEquip = top.ruid
+		costume.CustomPantsEquip = bottom.ruid
+		costume.CustomShoesEquip = shoe.ruid
+		costume.CustomFaceEquip = face.ruid
+		costume.CustomOneHandedWeaponEquip = weapon.ruid
+		costume.CustomTwoHandedWeaponEquip = ""
 	end
 
 	@ExecSpace("ClientOnly")
 	method void SetSlotLook(ButtonComponent button, integer index)
 		local figure = button.Entity:GetChildByName("Figure")
-		if figure == nil then
-			return
+		local portrait = button.Entity:GetChildByName("Portrait")
+		local nameLabel = button.Entity:GetChildByName("Name")
+		local filled = self:SlotFilled(index)
+		local record = nil
+		if self._T.roster ~= nil then
+			record = self._T.roster[index]
 		end
-		local sprite = figure:GetComponent(SpriteGUIRendererComponent)
-		if sprite == nil then
-			return
+		if figure ~= nil then
+			figure.Enable = filled == false
+			if filled == false then
+				local sprite = figure:GetComponent(SpriteGUIRendererComponent)
+				if sprite ~= nil then
+					if index == self.selectedSlot then
+						sprite.Color = Color(1, 0.95, 0.7, 1)
+					else
+						sprite.Color = Color(1, 1, 1, 1)
+					end
+				end
+			end
 		end
-		if index == self.selectedSlot then
-			sprite.Color = Color(1, 0.95, 0.7, 1)
-		else
-			sprite.Color = Color(1, 1, 1, 1)
+		if nameLabel ~= nil then
+			local renderer = nameLabel:GetComponent(TextGUIRendererComponent)
+			if renderer ~= nil then
+				if filled and record ~= nil then
+					renderer.Text = record.name
+					if index == self.selectedSlot then
+						renderer.FontColor = Color(1, 0.93, 0.72, 1)
+					else
+						renderer.FontColor = Color(1, 1, 1, 1)
+					end
+				else
+					renderer.Text = ""
+				end
+			end
+		end
+		if portrait ~= nil then
+			local portraitTf = portrait:GetComponent(UITransformComponent)
+			if portraitTf ~= nil then
+				portraitTf.UIScale = Vector3(1, 1.22, 1)
+			end
+			portrait.Enable = filled
+			if filled and record ~= nil then
+				self:EquipPortrait(portrait, record)
+			end
 		end
 	end
 
@@ -449,7 +582,6 @@ script LoginScreen extends Logic
 		self:ApplyHair()
 	end
 
-	@ExecSpace("ClientOnly")
 	method integer ClassifyName(string text)
 		local i = 1
 		local count = 0
@@ -518,9 +650,328 @@ script LoginScreen extends Logic
 			log("[VRF] name-check=dup")
 			return
 		end
-		self.nameStatus.Text = "사용할 수 있는 이름입니다"
-		self.nameStatus.FontColor = Color(0.22, 0.38, 0.18, 1)
-		log("[VRF] name-check=ok")
+		self:RequestNameCheck(name)
+	end
+
+	method string NameKey(string name)
+		if self:ClassifyName(name) == 2 then
+			return string.lower(name)
+		end
+		return name
+	end
+
+	method table EmptyRow()
+		return { name = "", gender = 0, hair = 0, color = 0, top = 0, bottom = 0, shoe = 0, face = 0, weapon = 0 }
+	end
+
+	method string PackRow(table row)
+		return row.name .. "," .. tostring(row.gender) .. "," .. tostring(row.hair) .. "," .. tostring(row.color) .. "," .. tostring(row.top) .. "," .. tostring(row.bottom) .. "," .. tostring(row.shoe) .. "," .. tostring(row.face) .. "," .. tostring(row.weapon)
+	end
+
+	method table UnpackRow(string packed)
+		local parts = {}
+		local token = ""
+		local length = string.len(packed)
+		local index = 1
+		while index <= length do
+			local letter = string.sub(packed, index, index)
+			if letter == "," then
+				table.insert(parts, token)
+				token = ""
+			else
+				token = token .. letter
+			end
+			index = index + 1
+		end
+		table.insert(parts, token)
+		if #parts < 9 or parts[1] == "" then
+			return self:EmptyRow()
+		end
+		return {
+			name = parts[1],
+			gender = tonumber(parts[2]),
+			hair = tonumber(parts[3]),
+			color = tonumber(parts[4]),
+			top = tonumber(parts[5]),
+			bottom = tonumber(parts[6]),
+			shoe = tonumber(parts[7]),
+			face = tonumber(parts[8]),
+			weapon = tonumber(parts[9]),
+		}
+	end
+
+	method string ProfileOf(string userId)
+		local user = _UserService:GetUserEntityByUserId(userId)
+		if user == nil then
+			return ""
+		end
+		local player = user.PlayerComponent
+		if player == nil or player.ProfileCode == nil then
+			return ""
+		end
+		return player.ProfileCode
+	end
+
+	method table RowAt(table payload, integer slot)
+		if payload == nil then
+			return self:EmptyRow()
+		end
+		local row = payload[tostring(slot)]
+		if row == nil then
+			row = payload[slot]
+		end
+		if row == nil or row.name == nil or row.name == "" then
+			return self:EmptyRow()
+		end
+		return row
+	end
+
+	method table LoadRoster(string profile)
+		self._T.loadFailed = false
+		local ds = _DataStorageService:GetUserDataStorage(profile)
+		local code, raw = ds:GetAndWait(self.CharacterKey)
+		if code == 1000002 or raw == nil or raw == "" then
+			return {}
+		end
+		if code ~= 0 then
+			log("[VRF] roster-error code=" .. tostring(code))
+			self._T.loadFailed = true
+			return {}
+		end
+		local parsed = _UtilLogic:StringToTable(raw)
+		if parsed == nil then
+			return {}
+		end
+		local roster = {}
+		for slot = 1, 3 do
+			local value = parsed[tostring(slot)]
+			if value == nil then
+				value = parsed[slot]
+			end
+			if type(value) == "string" then
+				local row = self:UnpackRow(value)
+				if row.name ~= "" then
+					roster[tostring(slot)] = row
+				end
+			end
+		end
+		return roster
+	end
+
+	@ExecSpace("Server")
+	method void RequestRoster()
+		local profile = self:ProfileOf(senderUserId)
+		local empty = self:EmptyRow()
+		if profile == "" then
+			self:ApplyRoster(empty, self:EmptyRow(), self:EmptyRow(), senderUserId)
+			return
+		end
+		local payload = self:LoadRoster(profile)
+		if self._T.loadFailed then
+			self:ApplyRoster(empty, self:EmptyRow(), self:EmptyRow(), senderUserId)
+			return
+		end
+		self:ApplyRoster(self:RowAt(payload, 1), self:RowAt(payload, 2), self:RowAt(payload, 3), senderUserId)
+	end
+
+	@ExecSpace("Server")
+	method void RequestNameCheck(string name)
+		if self:ClassifyName(name) == 0 then
+			self:ApplyNameCheck("invalid", name, senderUserId)
+			return
+		end
+		if self:ProfileOf(senderUserId) == "" then
+			self:ApplyNameCheck("error", name, senderUserId)
+			return
+		end
+		local names = _DataStorageService:GetGlobalDataStorage(self.NameStorage)
+		local code, owner = names:GetAndWait(self:NameKey(name))
+		if code == 0 and owner ~= nil and owner ~= "" then
+			self:ApplyNameCheck("duplicate", name, senderUserId)
+			return
+		end
+		if code ~= 0 and code ~= 1000002 then
+			log("[VRF] name-storage code=" .. tostring(code))
+			self:ApplyNameCheck("error", name, senderUserId)
+			return
+		end
+		self:ApplyNameCheck("ok", name, senderUserId)
+	end
+
+	@ExecSpace("Server")
+	method void RequestCreate(string name, integer gender, integer hair, integer color, integer top, integer bottom, integer shoe, integer face, integer weapon)
+		local failed = self:EmptyRow()
+		failed.name = name
+		if self:ClassifyName(name) == 0 then
+			self:ApplyCreateResult("invalid", 0, failed, senderUserId)
+			return
+		end
+		local profile = self:ProfileOf(senderUserId)
+		if profile == "" then
+			self:ApplyCreateResult("error", 0, failed, senderUserId)
+			return
+		end
+		local key = self:NameKey(name)
+		local names = _DataStorageService:GetGlobalDataStorage(self.NameStorage)
+		local code, owner = names:GetAndWait(key)
+		if code == 0 and owner ~= nil and owner ~= "" then
+			self:ApplyCreateResult("duplicate", 0, failed, senderUserId)
+			return
+		end
+		if code ~= 0 and code ~= 1000002 then
+			log("[VRF] name-storage code=" .. tostring(code))
+			self:ApplyCreateResult("error", 0, failed, senderUserId)
+			return
+		end
+		local payload = self:LoadRoster(profile)
+		if self._T.loadFailed then
+			self:ApplyCreateResult("error", 0, failed, senderUserId)
+			return
+		end
+		local freeSlot = 0
+		for slot = 1, 3 do
+			local row = self:RowAt(payload, slot)
+			if row.name == "" then
+				freeSlot = slot
+				break
+			end
+		end
+		if freeSlot == 0 then
+			self:ApplyCreateResult("full", 0, failed, senderUserId)
+			return
+		end
+		local claim = names:SetAndWait(key, profile)
+		if claim ~= 0 then
+			log("[VRF] save-name code=" .. tostring(claim))
+			self:ApplyCreateResult("error", 0, failed, senderUserId)
+			return
+		end
+		local saved = { name = name, gender = gender, hair = hair, color = color, top = top, bottom = bottom, shoe = shoe, face = face, weapon = weapon }
+		local flat = {}
+		for slot = 1, 3 do
+			local existing = self:RowAt(payload, slot)
+			if slot == freeSlot then
+				existing = saved
+			end
+			if existing.name ~= "" then
+				flat[tostring(slot)] = self:PackRow(existing)
+			end
+		end
+		local users = _DataStorageService:GetUserDataStorage(profile)
+		local saveCode = users:SetAndWait(self.CharacterKey, _UtilLogic:TableToString(flat))
+		if saveCode ~= 0 then
+			log("[VRF] save-roster code=" .. tostring(saveCode))
+			names:DeleteAndWait(key)
+			self:ApplyCreateResult("error", 0, failed, senderUserId)
+			return
+		end
+		log("[VRF] save-name code=0")
+		log("[VRF] save-roster code=0 slot=" .. tostring(freeSlot))
+		self:ApplyCreateResult("ok", freeSlot, saved, senderUserId)
+	end
+
+	@ExecSpace("Client")
+	method void ApplyRoster(table first, table second, table third)
+		self._T.roster = { first, second, third }
+		self:RememberRoster()
+		self:RefreshSlots()
+	end
+
+	@ExecSpace("Client")
+	method void ApplyNameCheck(string result, string name)
+		if self.nameInput.Text ~= name then
+			return
+		end
+		if result == "duplicate" then
+			self.nameStatus.Text = "이미 있는 이름입니다"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] name-check=dup")
+			return
+		end
+		if result == "ok" then
+			self.nameStatus.Text = "사용할 수 있는 이름입니다"
+			self.nameStatus.FontColor = Color(0.22, 0.38, 0.18, 1)
+			log("[VRF] name-check=ok")
+			return
+		end
+		self.nameStatus.Text = "확인하지 못했습니다"
+		self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+		log("[VRF] name-check=error")
+	end
+
+	@ExecSpace("Client")
+	method void ApplyCreateResult(string result, integer slot, table record)
+		self._T.createBusy = false
+		local shown = ""
+		if record ~= nil and record.name ~= nil then
+			shown = record.name
+		end
+		if result == "ok" and slot >= 1 and slot <= 3 and record ~= nil then
+			self._T.roster[slot] = record
+			self:RememberRoster()
+			self._T.pendingSlot = slot
+			log("[VRF] create nickname=" .. shown .. " ok")
+			self:CloseCharacterCreate()
+			return
+		end
+		if result == "duplicate" then
+			self.nameStatus.Text = "이미 있는 이름입니다"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] create nickname=" .. shown .. " duplicate")
+			return
+		end
+		if result == "invalid" then
+			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] create nickname=" .. shown .. " invalid")
+			return
+		end
+		if result == "full" then
+			self.nameStatus.Text = "칸이 가득 찼습니다"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] create nickname=" .. shown .. " full")
+			return
+		end
+		self.nameStatus.Text = "만들지 못했습니다"
+		self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+		log("[VRF] create nickname=" .. shown .. " error")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RememberRoster()
+		self._T.takenNames = {}
+		local count = 0
+		for index = 1, 3 do
+			if self:SlotFilled(index) then
+				count = count + 1
+				local record = self._T.roster[index]
+				local key = record.name
+				if self:ClassifyName(record.name) == 2 then
+					key = string.lower(record.name)
+				end
+				self._T.takenNames[key] = true
+			end
+		end
+		log("[VRF] roster n=" .. tostring(count))
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ConfirmCreate()
+		if self._T.createBusy then
+			return
+		end
+		local name = self.nameInput.Text
+		if name == nil then
+			name = ""
+		end
+		if self:ClassifyName(name) == 0 then
+			self.nameStatus.Text = "한글 2~8자 또는 영문 4~16자"
+			self.nameStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
+			log("[VRF] create nickname=" .. name .. " invalid")
+			return
+		end
+		self._T.createBusy = true
+		self:RequestCreate(name, self.gender, self.hairIndex, self.colorIndex, self.topIndex, self.bottomIndex, self.shoeIndex, self.faceIndex, self.weaponIndex)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -552,6 +1003,7 @@ script LoginScreen extends Logic
 		self.loginView.Enable = false
 		self.characterList.Enable = false
 		self.characterCreate.Enable = true
+		self._T.createBusy = false
 		self.createPanelTf.UIScale = Vector3(1, 1, 1)
 		local rest = self._T.panelRest
 		local startPos = Vector2(rest.x + 380, rest.y)
@@ -598,6 +1050,11 @@ script LoginScreen extends Logic
 			self.characterCreate.Enable = false
 			self.characterList.Enable = true
 			self.createFigureTf.UIScale = Vector3(1.08, 1.08, 1)
+			if self._T.pendingSlot ~= nil and self._T.pendingSlot > 0 then
+				self.selectedSlot = self._T.pendingSlot
+				self._T.pendingSlot = 0
+			end
+			self:RefreshSlots()
 			log("[VRF] screen=character-list slots=3")
 		end)
 	end
@@ -609,7 +1066,12 @@ script LoginScreen extends Logic
 
 	@ExecSpace("ClientOnly")
 	method void StartSelected()
-		log("[VRF] start slot=" .. tostring(self.selectedSlot))
+		if self:StartReady() == false then
+			log("[VRF] start blocked slot=" .. tostring(self.selectedSlot))
+			return
+		end
+		local record = self._T.roster[self.selectedSlot]
+		log("[VRF] start slot=" .. tostring(self.selectedSlot) .. " nickname=" .. record.name)
 	end
 
 	@ExecSpace("ClientOnly")
