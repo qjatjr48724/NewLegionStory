@@ -2,6 +2,7 @@
 script LoginScreen extends Logic
 
 	property Entity loginView = "9338b123-4232-42bd-98d9-ee73d0542c76"
+	property Entity entranceBackground = "160bd02c-4938-402d-93fa-2be132e272ef"
 	property Entity characterList = "f5d912bb-d532-4aa9-9c3a-0378e86c43bf"
 	property ButtonComponent loginButton = "e92c2c3f-93a0-4c8f-bb7a-720cde918db0"
 	property ButtonComponent slot1 = "04bc9e54-36e8-48da-addc-5aad66bf9ee4"
@@ -1237,14 +1238,95 @@ script LoginScreen extends Logic
 		self.deletePhraseStatus.FontColor = Color(0.55, 0.22, 0.16, 1)
 	end
 
+	method table BornParts(table record)
+		-- Collects the chosen outfit ids. Empty when a part is missing.
+		local hairs = self._T.maleHairs
+		local tops = self._T.maleTops
+		local bottoms = self._T.maleBottoms
+		local faces = self._T.maleFaces
+		if record.gender == 1 then
+			hairs = self._T.femaleHairs
+			tops = self._T.femaleTops
+			bottoms = self._T.femaleBottoms
+			faces = self._T.femaleFaces
+		end
+		local empty = { hair = "", coat = "", pants = "", shoes = "", face = "", weapon = "" }
+		if hairs == nil or tops == nil or bottoms == nil or faces == nil or self._T.shoes == nil or self._T.weapons == nil then
+			return empty
+		end
+		local hair = hairs[record.hair]
+		local top = tops[record.top]
+		local bottom = bottoms[record.bottom]
+		local shoe = self._T.shoes[record.shoe]
+		local face = faces[record.face]
+		local weapon = self._T.weapons[record.weapon]
+		if hair == nil or hair.ruids == nil or hair.ruids[record.color] == nil or top == nil or bottom == nil or shoe == nil or face == nil or weapon == nil then
+			return empty
+		end
+		empty.hair = hair.ruids[record.color]
+		empty.coat = top.ruid
+		empty.pants = bottom.ruid
+		empty.shoes = shoe.ruid
+		empty.face = face.ruid
+		empty.weapon = weapon.ruid
+		return empty
+	end
+
 	@ExecSpace("ClientOnly")
 	method void StartSelected()
+		-- Closes the entrance and sends the chosen character to the hill.
 		if self:StartReady() == false then
 			log("[VRF] start blocked slot=" .. tostring(self.selectedSlot))
 			return
 		end
 		local record = self._T.roster[self.selectedSlot]
 		log("[VRF] start slot=" .. tostring(self.selectedSlot) .. " nickname=" .. record.name)
+		self.loginView.Enable = false
+		self.characterList.Enable = false
+		self.characterCreate.Enable = false
+		self.deletePhrase.Enable = false
+		self.deleteWarn.Enable = false
+		self.loginButton.Entity.Enable = false
+		self.entranceBackground.Enable = false
+		log("[VRF] screen=closed")
+		log("[VRF] background=false")
+		local parts = self:BornParts(record)
+		self:RequestBegin(record.name, parts.hair, parts.coat, parts.pants, parts.shoes, parts.face, parts.weapon)
+	end
+
+	@ExecSpace("Server")
+	method void RequestBegin(string nickname, string hair, string coat, string pants, string shoes, string face, string weapon)
+		-- Moves the caller onto the hill spawn and wears the chosen look.
+		local user = _UserService:GetUserEntityByUserId(senderUserId)
+		if user == nil or user.PlayerComponent == nil then
+			log("[VRF] born map=missing")
+			return
+		end
+		user.PlayerComponent.Nickname = nickname
+		local costume = user.CostumeManagerComponent
+		if costume ~= nil and hair ~= "" then
+			costume.UseCustomEquipOnly = true
+			costume.CustomBodyEquip = "3cf4cb29ae344577b9eed37e531688a4"
+			costume.CustomHairEquip = hair
+			costume.CustomCoatEquip = coat
+			costume.CustomPantsEquip = pants
+			costume.CustomShoesEquip = shoes
+			costume.CustomFaceEquip = face
+			costume.CustomOneHandedWeaponEquip = weapon
+			costume.CustomTwoHandedWeaponEquip = ""
+		end
+		local spawn = _EntityService:GetEntityByPath("/maps/HillOfBeginning/SpawnLocation")
+		if spawn == nil then
+			_TeleportService:TeleportToMapPosition(user, Vector3(-8.840497, -0.58, 0), "HillOfBeginning")
+		else
+			_TeleportService:TeleportToEntity(user, spawn)
+			local body = user.RigidbodyComponent
+			if body ~= nil then
+				body:SetWorldPosition(Vector2(spawn.TransformComponent.Position.x, -0.58))
+			end
+		end
+		local pos = user.TransformComponent.WorldPosition
+		log("[VRF] born map=" .. tostring(user.CurrentMapName) .. " x=" .. tostring(pos.x) .. " y=" .. tostring(pos.y))
 	end
 
 	@ExecSpace("ClientOnly")
