@@ -1,0 +1,280 @@
+@Logic
+script GameHud extends Logic
+
+	property Entity shell = "345869d5-df9c-46a0-bd34-b57e6bad7d73"
+	property TextGUIRendererComponent mapNameText = "15d5a0a7-d0eb-4e7e-a644-a5e5a9f6db45"
+	property TextGUIRendererComponent levelText = "eac91e8d-376e-474a-90fa-733f3249d198"
+	property TextGUIRendererComponent jobText = "7f3ad34d-1164-4480-af32-9f893e3d6a17"
+	property TextGUIRendererComponent nameText = "8c45c9ac-8b03-4059-acda-a34ccf289284"
+	property UITransformComponent hpFill = "1d986a85-8c89-4c0c-8a70-7a1e626340c1"
+	property TextGUIRendererComponent hpText = "0c1aee12-e22b-413f-afb6-cc2e1aabb5cf"
+	property UITransformComponent mpFill = "fbf32f79-05e7-4dd6-8346-c5a9863336f4"
+	property TextGUIRendererComponent mpText = "c10bb557-bd1d-4613-98bd-d68c2ece8d12"
+	property UITransformComponent expFill = "f48493b0-1087-4284-9de4-7792e7b46cb9"
+	property TextGUIRendererComponent expText = "43823ba5-b959-4544-97c5-853ed1e21bb1"
+	property TextGUIRendererComponent chatLog = "9e5da4d5-dc51-479c-b56a-fae9ad432050"
+	property TextGUIRendererInputComponent chatInput = "3c7dff70-f864-4c81-ac92-6ae4f1f42ed1"
+	property Entity menuButton = "c51f3f4e-6fa6-4384-ad1e-a8e58f5b4cd6"
+	property Entity shortcutButton = "12d020d1-747d-4d19-b4fe-2736930c98b8"
+	property Entity equipButton = "ada1048d-b99a-499e-b715-0b7de034663b"
+	property Entity useButton = "dc90757f-8be6-480a-ab74-f6c9f0caa55c"
+	property Entity installButton = "fc3f24ee-421b-49dd-ad73-a04050445ca1"
+	property Entity etcButton = "aaaef81a-5143-4568-9534-059121c069dd"
+	property Entity skillButton = "6f8867dd-691e-4e54-bc59-a80afe88168e"
+	property Entity questButton = "cff0a30c-995b-4b83-bf98-fb463fd920ea"
+	property number hpFullWidth = 316
+	property number mpFullWidth = 236
+	property number expFullWidth = 336
+	property any submitHandler = nil
+	property table buttonHandlers = {}
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		-- Hides the play HUD until the entrance closes.
+		log("[VRF] hud boot")
+		self._T.lines = {}
+		self._T.opened = false
+		self._T.greeted = false
+		self._T.tick = 0
+		self.buttonHandlers = {}
+		if self.shell ~= nil then
+			self.shell.Enable = false
+		end
+		if self.chatInput ~= nil and self.chatInput.Entity ~= nil then
+			self.submitHandler = self.chatInput.Entity:ConnectEvent(TextInputSubmitEvent, self.OnChatSubmit)
+		end
+		self:BindButton(self.menuButton, "menu", "메뉴는 아직 없습니다.")
+		self:BindButton(self.shortcutButton, "shortcut", "단축키는 아직 없습니다.")
+		self:BindButton(self.equipButton, "equip", "장비 창은 아직 없습니다.")
+		self:BindButton(self.useButton, "use", "소비 창은 아직 없습니다.")
+		self:BindButton(self.installButton, "install", "설치 창은 아직 없습니다.")
+		self:BindButton(self.etcButton, "etc", "기타 창은 아직 없습니다.")
+		self:BindButton(self.skillButton, "skill", "스킬 창은 아직 없습니다.")
+		self:BindButton(self.questButton, "quest", "퀘스트 창은 아직 없습니다.")
+		log("[VRF] hud boot hidden")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnEndPlay()
+		-- Releases the chat field and the window buttons.
+		if self.submitHandler ~= nil and self.chatInput ~= nil and self.chatInput.Entity ~= nil then
+			self.chatInput.Entity:DisconnectEvent(TextInputSubmitEvent, self.submitHandler)
+		end
+		self.submitHandler = nil
+		local rows = self.buttonHandlers
+		if rows == nil then
+			return
+		end
+		for i = 1, #rows do
+			local row = rows[i]
+			if row ~= nil and row.entity ~= nil and row.eventHandler ~= nil then
+				row.entity:DisconnectEvent(ButtonClickEvent, row.eventHandler)
+			end
+		end
+		self.buttonHandlers = {}
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		-- Refreshes the bars while the HUD is open.
+		if self._T.opened ~= true then
+			return
+		end
+		self._T.tick = self._T.tick + delta
+		if self._T.tick < 0.25 then
+			return
+		end
+		self._T.tick = 0
+		self:Refresh()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void Open()
+		-- Shows the HUD after the character is born.
+		if self.shell == nil then
+			log("[VRF] hud open missing")
+			return
+		end
+		self.shell.Enable = true
+		self._T.opened = true
+		self:Refresh()
+		if self._T.greeted ~= true then
+			self._T.greeted = true
+			local label = "시작의 언덕"
+			if self.mapNameText ~= nil then
+				label = self.mapNameText.Text
+			end
+			self:PushLine(label .. "에 도착했습니다.")
+		end
+		local nickname = ""
+		local hp = ""
+		if self.nameText ~= nil then
+			nickname = self.nameText.Text
+		end
+		if self.hpText ~= nil then
+			hp = self.hpText.Text
+		end
+		log("[VRF] hud open name=" .. nickname .. " hp=" .. hp)
+	end
+
+	method void BindButton(Entity target, string key, string note)
+		-- Remembers one window button and the chat line it writes.
+		if target == nil then
+			return
+		end
+		local capturedKey = key
+		local capturedNote = note
+		local eventHandler = target:ConnectEvent(ButtonClickEvent, function()
+			self:OnWindow(capturedKey, capturedNote)
+		end)
+		table.insert(self.buttonHandlers, { entity = target, eventHandler = eventHandler })
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnWindow(string key, string note)
+		-- Writes that this window is not built yet.
+		if self._T.opened ~= true then
+			return
+		end
+		self:PushLine(note)
+		log("[VRF] hud window=" .. key)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnChatSubmit(TextInputSubmitEvent event)
+		-- Sends one chat line and clears the field.
+		if self._T.opened ~= true or event == nil then
+			return
+		end
+		local text = event.Text
+		if text == nil or text == "" then
+			return
+		end
+		if self.chatInput ~= nil then
+			self.chatInput.Text = ""
+		end
+		self:RequestSay(text)
+	end
+
+	@ExecSpace("Server")
+	method void RequestSay(string message)
+		-- Shares one spoken line with every client.
+		if message == nil or message == "" or #message > 240 then
+			return
+		end
+		local speaker = "누군가"
+		local user = _UserService:GetUserEntityByUserId(senderUserId)
+		if user ~= nil and user.PlayerComponent ~= nil and user.PlayerComponent.Nickname ~= nil and user.PlayerComponent.Nickname ~= "" then
+			speaker = user.PlayerComponent.Nickname
+		end
+		self:ShowLine(speaker, message)
+	end
+
+	@ExecSpace("Multicast")
+	method void ShowLine(string speaker, string message)
+		-- Adds a spoken line to this client's chat.
+		self:PushLine(speaker .. " : " .. message)
+		log("[VRF] chat line=" .. speaker)
+	end
+
+	method void PushLine(string line)
+		-- Keeps the newest six chat lines.
+		local lines = self._T.lines
+		if lines == nil then
+			lines = {}
+			self._T.lines = lines
+		end
+		table.insert(lines, line)
+		while #lines > 6 do
+			table.remove(lines, 1)
+		end
+		local body = ""
+		for i = 1, #lines do
+			if i > 1 then
+				body = body .. "\n"
+			end
+			body = body .. lines[i]
+		end
+		if self.chatLog ~= nil then
+			self.chatLog.Text = body
+		end
+	end
+
+	method void Refresh()
+		-- Writes the map name, nickname, and the three bars.
+		local player = _UserService.LocalPlayer
+		if player == nil or player.PlayerComponent == nil then
+			return
+		end
+		local mapLabel = self:MapLabel(player.CurrentMapName)
+		if self.mapNameText ~= nil then
+			self.mapNameText.Text = mapLabel
+		end
+		if self.levelText ~= nil then
+			self.levelText.Text = "1"
+		end
+		if self.jobText ~= nil then
+			self.jobText.Text = "초보자"
+		end
+		local nickname = player.PlayerComponent.Nickname
+		if nickname == nil or nickname == "" then
+			nickname = "이름"
+		end
+		if self.nameText ~= nil then
+			self.nameText.Text = nickname
+		end
+		local hp = player.PlayerComponent.Hp
+		local maxHp = player.PlayerComponent.MaxHp
+		if maxHp == nil or maxHp < 1 then
+			maxHp = 1
+		end
+		if hp == nil or hp < 0 then
+			hp = 0
+		end
+		self:PaintBar(self.hpFill, self.hpFullWidth, hp / maxHp)
+		if self.hpText ~= nil then
+			self.hpText.Text = "HP " .. tostring(hp) .. "/" .. tostring(maxHp)
+		end
+		self:PaintBar(self.mpFill, self.mpFullWidth, 0)
+		if self.mpText ~= nil then
+			self.mpText.Text = "MP"
+		end
+		self:PaintBar(self.expFill, self.expFullWidth, 0)
+		if self.expText ~= nil then
+			self.expText.Text = "EXP 0.00%"
+		end
+	end
+
+	method void PaintBar(UITransformComponent fill, number fullWidth, number ratio)
+		-- Grows a bar from its left edge.
+		if fill == nil then
+			return
+		end
+		if ratio < 0 then
+			ratio = 0
+		end
+		if ratio > 1 then
+			ratio = 1
+		end
+		local size = fill.RectSize
+		fill.RectSize = Vector2(fullWidth * ratio, size.y)
+	end
+
+	method string MapLabel(string mapId)
+		-- Returns the Korean name of a known map.
+		if mapId == "HillOfBeginning" then
+			return "시작의 언덕"
+		end
+		if mapId == "LuckyRoad" then
+			return "행운이 가득한 길"
+		end
+		if mapId == "BlacksmithHouse" then
+			return "대장간"
+		end
+		if mapId == nil or mapId == "" then
+			return "알 수 없는 곳"
+		end
+		return mapId
+	end
+
+end

@@ -1292,6 +1292,8 @@ script LoginScreen extends Logic
 		log("[VRF] background=false")
 		local parts = self:BornParts(record)
 		self:RequestBegin(record.name, parts.hair, parts.coat, parts.pants, parts.shoes, parts.face, parts.weapon)
+		log("[VRF] hud requested")
+		_GameHud:Open()
 	end
 
 	@ExecSpace("Server")
